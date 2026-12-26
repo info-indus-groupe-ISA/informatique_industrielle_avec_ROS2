@@ -8,5 +8,6 @@ tests, dessin.
 .. toctree::
    :maxdepth: 2
 
+   doc_mecanique
    doc_modele
    doc_tests
