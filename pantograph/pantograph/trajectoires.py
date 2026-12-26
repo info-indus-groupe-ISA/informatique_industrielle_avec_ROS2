@@ -9,10 +9,13 @@ import numpy as np
 from pantograph import calibration as cal
 from pantograph.kinematics import L0, mgi
 
-# Positions par défaut, à ajuster d'après zone.png puis sur la maquette
-HOME = (70.0, 165.0)
-SEGMENT = ((45.0, 165.0), (95.0, 165.0))
-CERCLE = ((70.0, 165.0), 20.0)  # centre, rayon
+# Positions de la POINTE du crayon (PEN de kinematics.py), dans la zone permise par la
+# calibration du 16/12 : une bande en biais, étroite. Le cercle et le segment restent à au
+# moins 3 mm de son bord, et les angles à au moins 3° des limites de calibration.
+# (Le 16/12, PEN valait (0, 0) : les positions d'alors visaient l'axe A3, pas la pointe.)
+HOME = (76.0, 133.0)
+SEGMENT = ((66.0, 133.0), (86.0, 133.0))
+CERCLE = ((76.0, 133.0), 9.0)  # centre, rayon
 
 
 def segment(p0, p1, n=30):
