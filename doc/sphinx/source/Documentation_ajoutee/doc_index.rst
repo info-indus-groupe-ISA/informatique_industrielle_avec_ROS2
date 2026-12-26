@@ -10,5 +10,6 @@ tests, dessin.
 
    doc_mecanique
    doc_urdf
+   doc_simulation
    doc_modele
    doc_tests
