@@ -15,6 +15,10 @@ Structure de l'arbre cinématique MuJoCo (la boucle est fermée par une contrain
         └── link3  joint_A4 (pivot A4, passif, angle relatif)  [site A3_link3]
     equality/connect : A3_link2 == A3_link3   (fermeture de la chaîne en A3)
 
+Butées (section stoppers de geometry.yaml) : deux plots fixés au bâti, affichés avec leur
+maillage et déclarés en collision (boîtes) avec la tige du bras droit link4 (capsule).
+Seules ces paires entrent en contact : contype/conaffinity valent 0 pour tout le reste.
+
 Chaque bras a son repère local : origine sur le pivot proximal, x le long du bras.
 Avec cette convention, la valeur de joint_q1 (resp. joint_q4) EST l'angle absolu q1
 (resp. q4) du schéma cinématique.
@@ -44,6 +48,13 @@ TEMPLATE = """<?xml version="1.0"?>
     <default class="visual">
       <geom type="mesh" group="2" mass="0"/>
     </default>
+    <default class="stopper_collision">
+      <!-- butée : touchée par la tige de link4 uniquement (groupe 3 : masqué par défaut) -->
+      <geom type="box" contype="0" conaffinity="1" group="3" rgba="1 0.5 0 0.4"/>
+    </default>
+    <default class="arm_collision">
+      <geom type="capsule" contype="1" conaffinity="0" group="3" mass="0" rgba="1 0.5 0 0.4"/>
+    </default>
     <default class="servo">
       <!-- Dynamixel AX-12A : couple de blocage ~1.5 N.m -->
       <position kp="8" kv="0.16" forcerange="-1.5 1.5"/>
@@ -56,11 +67,14 @@ TEMPLATE = """<?xml version="1.0"?>
     <material name="arm_left" rgba="0.2 0.6 0.25 1"/>
     <material name="arm_right" rgba="0.2 0.35 0.75 1"/>
     <material name="pen" rgba="0.8 0.1 0.1 1"/>
+    <material name="stopper" rgba="0.85 0.45 0.1 1"/>
     <mesh name="base" file="base.stl"/>
     <mesh name="link1" file="link1.stl"/>
     <mesh name="link2" file="link2.stl"/>
     <mesh name="link3" file="link3.stl"/>
     <mesh name="link4" file="link4.stl"/>
+    <mesh name="stopper_01" file="stopper_01.stl"/>
+    <mesh name="stopper_02" file="stopper_02.stl"/>
   </asset>
 
   <worldbody>
@@ -69,6 +83,12 @@ TEMPLATE = """<?xml version="1.0"?>
     <geom name="base" class="visual" mesh="base" material="frame"/>
     <site name="A1" pos="0 0 {jz}"/>
     <site name="A5" pos="{l0} 0 {jz}"/>
+
+    <!-- Butées du bâti : maillage pour l'affichage, boîte pour le contact (repère R0) -->
+    <geom name="stopper_01" class="visual" mesh="stopper_01" material="stopper"/>
+    <geom name="stopper_02" class="visual" mesh="stopper_02" material="stopper"/>
+    <geom name="stopper_01_collision" class="stopper_collision" pos="{s1pos}" size="{s1size}"/>
+    <geom name="stopper_02_collision" class="stopper_collision" pos="{s2pos}" size="{s2size}"/>
 
     <body name="link1">
       <inertial pos="{l1h} 0 {jz}" mass="0.030" diaginertia="2e-6 2e-5 2e-5"/>
@@ -89,6 +109,8 @@ TEMPLATE = """<?xml version="1.0"?>
       <inertial pos="{l4h} 0 {jz}" mass="0.030" diaginertia="2e-6 2e-5 2e-5"/>
       <joint name="joint_q4" range="{q4min} {q4max}"/>
       <geom class="visual" mesh="link4" material="arm_right"/>
+      <!-- tige de link4 à hauteur des butées : Ø 5 mm, axe à z = 82 mm (mesuré sur link4.stl) -->
+      <geom name="link4_collision" class="arm_collision" fromto="0.015 0 0.082 0.075 0 0.082" size="0.0025"/>
       <site name="A4" pos="{l4} 0 {jz}"/>
       <body name="link3" pos="{l4} 0 0">
         <inertial pos="{l3h} 0 {jz}" mass="0.035" diaginertia="3e-6 7e-5 7e-5"/>
@@ -129,6 +151,7 @@ def main():
     with open(os.path.join(PKG, "config", "geometry.yaml")) as f:
         cfg = yaml.safe_load(f)
     g, ref, lim = cfg["geometry"], cfg["reference_configuration"], cfg["limits"]
+    stop = cfg["stoppers"]
     jz = 0.085  # hauteur des sites de pivots (cosmétique)
     fmt = lambda v: f"{v:.6f}"  # noqa: E731
     values = dict(
@@ -141,6 +164,10 @@ def main():
         q1ref=fmt(ref["q1"]), q4ref=fmt(ref["q4"]),
         a2ref=fmt(ref["joint_A2"]), a4ref=fmt(ref["joint_A4"]),
         cx=fmt(g["l0"] / 2), cy=fmt(0.11),
+        s1pos=" ".join(fmt(v) for v in stop["stopper_01"]["pos"]),
+        s1size=" ".join(fmt(v / 2) for v in stop["stopper_01"]["size"]),  # MuJoCo : demi-dimensions
+        s2pos=" ".join(fmt(v) for v in stop["stopper_02"]["pos"]),
+        s2size=" ".join(fmt(v / 2) for v in stop["stopper_02"]["size"]),
     )
     out = os.path.join(PKG, "mjcf", "five_bars.xml")
     os.makedirs(os.path.dirname(out), exist_ok=True)
