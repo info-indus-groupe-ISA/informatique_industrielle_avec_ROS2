@@ -11,12 +11,17 @@ import yaml
 from five_bars_kinematics import Geometry
 from five_bars_kinematics.drawing import carre, cercle, segment, trajectoire
 
+from five_bars_drawing.lettres import mot
+
 # Formes par défaut, placées dans la zone de dessin utilisée par les tests du cours.
 # Les points sont espacés d'environ 1 mm.
 FORMES = {
     "cercle": lambda: cercle(0.05, 0.15, 0.02, n=120),
     "carre": lambda: carre(0.03, 0.13, 0.04, n_par_cote=40),
     "segment": lambda: segment(0.02, 0.15, 0.08, 0.15, n=60),
+    # Lettres de 12 mm, coin bas-gauche en (2, 174) mm : c'est la place où tout le mot reste
+    # le plus loin des bornes des moteurs et des butées (au moins 14° de marge).
+    "mecatronique": lambda: mot("MECATRONIQUE", 0.002, 0.174, 0.012),
 }
 
 

@@ -54,6 +54,15 @@ class TestDessinEnSimulation(unittest.TestCase):
     def test_segment(self):
         self.verifier("segment")
 
+    def test_mot_mecatronique(self):
+        self.verifier("mecatronique")
+
+    def test_mot_continu(self):
+        """Le stylo ne se lève pas : deux points consécutifs du mot sont à moins de 1 mm."""
+        points = FORMES["mecatronique"]()
+        sauts = [((xb - xa) ** 2 + (yb - ya) ** 2) ** 0.5 for (xa, ya), (xb, yb) in zip(points, points[1:])]
+        self.assertLessEqual(max(sauts), 1e-3 + 1e-9)
+
     def test_dessin_hors_zone_refuse(self):
         with self.assertRaises(ValueError):
             angles_du_dessin(cercle(0.5, 0.5, 0.01), self.geometrie, self.limites)
