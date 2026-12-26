@@ -175,6 +175,46 @@ moteurs n'ont ni jeu ni zone morte. Ils montrent que la chaîne de calcul est ju
 modèle géométrique inverse, consignes et cadence. Ils ne disent rien de la précision
 de la maquette réelle.
 
+Écrire un mot
+-------------
+
+Un autre groupe a fait écrire INSA à son pantographe. Nous avons repris l'idée avec
+MECATRONIQUE. La difficulté : le stylo ne peut pas se lever, donc tout le mot doit être
+**un seul chemin continu**.
+
+Nous avons écrit pour cela une police à un seul trait (``five_bars_drawing/lettres.py``,
+lettres A C E I M N O Q R S T U) :
+
+- chaque lettre est un chemin qui commence en bas à gauche et finit sur la ligne de base,
+  à droite ;
+- quand il le faut, le chemin repasse sur un trait déjà dessiné, ce qui ne se voit pas.
+  Par exemple, le E monte, fait sa barre du haut, redescend, fait celle du milieu et
+  revient ;
+- les lettres sont reliées par la ligne de base : le mot paraît souligné entre les
+  lettres.
+
+Le mot mesure 9,8 hauteurs de lettre de long. Nous avons cherché la plus grande taille et
+la meilleure position où tout le chemin reste atteignable : des lettres de **12 mm**, coin
+bas-gauche en (2 ; 174) mm. À cette place, les angles restent à au moins 14° des bornes des
+moteurs et des butées (:math:`q_1` de 66° à 143°, :math:`q_4` de 25° à 99°).
+
+.. code-block:: bash
+
+   ros2 run five_bars_drawing draw --ros-args -p forme:=mecatronique
+
+.. figure:: mecatronique.svg
+   :width: 100%
+   :align: center
+   :alt: Le mot MECATRONIQUE dessiné dans la simulation
+
+   MECATRONIQUE dessiné dans la simulation : 777 points, 39 s. Écart au tracé voulu de
+   0,11 mm au plus, et de 8 µm en moyenne.
+
+Le test ``test_dessin_simulation.py`` dessine aussi ce mot et vérifie que son chemin est
+continu, avec moins de 1 mm entre deux points. Sur la maquette réelle, le mot ne tient
+pas encore dans la zone de dessin (voir :doc:`doc_maquette`). Le trajet du stylo vers le
+premier point se verrait aussi sur le papier.
+
 Le test des butées
 ------------------
 
