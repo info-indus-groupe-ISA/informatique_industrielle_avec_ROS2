@@ -9,5 +9,6 @@ tests, dessin.
    :maxdepth: 2
 
    doc_mecanique
+   doc_urdf
    doc_modele
    doc_tests
