@@ -84,6 +84,9 @@
         <inertial pos="0.073500 0 0.085000" mass="0.035" diaginertia="3e-6 7e-5 7e-5"/>
         <joint name="joint_A4"/>
         <geom class="visual" mesh="link3" material="arm_right"/>
+        <!-- tige de link3 : axe à z = 68 mm, sous les butées (z 48 à 83 mm) ; elle ne peut toucher
+             stopper_02 que bras presque tendus (q1 > 162°, q4 < 13°), mesuré sur link3.stl -->
+        <geom name="link3_collision" class="arm_collision" fromto="0.016 0 0.068 0.132 0 0.068" size="0.0025"/>
         <site name="A3_link3" pos="0.147000 0 0.085000"/>
       </body>
     </body>

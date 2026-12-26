@@ -41,6 +41,7 @@ limits:
 # Butées du bâti : deux plots de 4 x 4 x 35 mm, fixés au bâti (repère R0, comme base.stl).
 # Centres et dimensions mesurés sur meshes/stopper_01.stl et meshes/stopper_02.stl.
 # Toutes deux arrêtent le bras droit (link4) : stopper_01 vers q4 ≈ 6°, stopper_02 vers q4 ≈ 114°.
+# stopper_02 peut aussi toucher l'avant-bras droit (link3), bras presque tendus (q1 > 162°, q4 < 13°).
 stoppers:
   stopper_01: {pos: [0.1830, 0.0000, 0.0655], size: [0.004, 0.004, 0.035]}
   stopper_02: {pos: [0.1155, 0.0390, 0.0655], size: [0.004, 0.004, 0.035]}

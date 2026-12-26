@@ -16,7 +16,7 @@ Structure de l'arbre cinématique MuJoCo (la boucle est fermée par une contrain
     equality/connect : A3_link2 == A3_link3   (fermeture de la chaîne en A3)
 
 Butées (section stoppers de geometry.yaml) : deux plots fixés au bâti, affichés avec leur
-maillage et déclarés en collision (boîtes) avec la tige du bras droit link4 (capsule).
+maillage et déclarés en collision (boîtes) avec les tiges de link4 et link3 (capsules).
 Seules ces paires entrent en contact : contype/conaffinity valent 0 pour tout le reste.
 
 Chaque bras a son repère local : origine sur le pivot proximal, x le long du bras.
@@ -116,6 +116,9 @@ TEMPLATE = """<?xml version="1.0"?>
         <inertial pos="{l3h} 0 {jz}" mass="0.035" diaginertia="3e-6 7e-5 7e-5"/>
         <joint name="joint_A4"/>
         <geom class="visual" mesh="link3" material="arm_right"/>
+        <!-- tige de link3 : Ø 5 mm, axe à z = 68 mm, à hauteur des butées (z 48 à 83 mm) ; elle ne touche
+             stopper_02 que bras presque tendus (q1 > 162°, q4 < 13°), mesuré sur link3.stl -->
+        <geom name="link3_collision" class="arm_collision" fromto="0.016 0 0.068 0.132 0 0.068" size="0.0025"/>
         <site name="A3_link3" pos="{l3} 0 {jz}"/>
       </body>
     </body>
