@@ -76,6 +76,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#tolerances">Tolérances</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#tests-du-modele-geometrique">Tests du modèle géométrique</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#tests-du-code-de-dessin">Tests du code de dessin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests-en-c">Tests en C++</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#lancer-les-tests">Lancer les tests</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#verifier-qu-un-test-peut-echouer">Vérifier qu’un test peut échouer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#integration-continue">Intégration continue</a></li>
@@ -279,6 +280,12 @@ suite d’angles <span class="math notranslate nohighlight">\((q_1, q_4)\)</span
 </tbody>
 </table>
 </section>
+<section id="tests-en-c">
+<h2>Tests en C++<a class="headerlink" href="#tests-en-c" title="Lien vers cette rubrique"></a></h2>
+<p>Les tests sont également écrits en C++. Il faut noter que les 10 tests du fichier test_kinematics.cpp sont l’équivalent
+exact des tests Python réalisés et décrits ci-dessus.</p>
+<p>L’équivalence passe par SCOPED_TRACE (subTest en Python) et EXPECT_NEAR (assertAlmostEqual en Python).</p>
+</section>
 <section id="lancer-les-tests">
 <h2>Lancer les tests<a class="headerlink" href="#lancer-les-tests" title="Lien vers cette rubrique"></a></h2>
 <p>Les tests ont besoin de ROS 2, de MuJoCo et de numpy, installés dans le conteneur
@@ -287,6 +294,7 @@ Docker du projet. Docker Desktop doit être lancé.</p>
 docker/start.sh<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cd /ws &amp;&amp; export PYTHONPATH=/ws/src/five_bars_mujoco:/ws/src/five_bars_kinematics:\$PYTHONPATH &amp;&amp; python3 -m unittest discover -s src/five_bars_kinematics/test -p 'test_*.py' -v"</span>
 </pre></div>
 </div>
+<p>Les tests C++ se lancent avec la commande suivante, sans exigence supplémentaire :</p>
 <p>Le résultat attendu est <code class="docutils literal notranslate"><span class="pre">Ran</span> <span class="pre">15</span> <span class="pre">tests</span> <span class="pre">...</span> <span class="pre">OK</span></code>. Pour lancer l’ensemble des tests du
 projet comme le fait l’intégration continue :</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh<span class="w"> </span><span class="nb">test</span>

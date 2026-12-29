@@ -139,6 +139,14 @@ suite d'angles :math:`(q_1, q_4)`.
    * - ``test_segment_extremites_et_nombre_de_points``
      - le segment a le bon nombre de points et les bonnes extrémités
 
+Tests en C++
+------------
+
+Les tests sont également écrits en C++. Il faut noter que les 10 tests du fichier test_kinematics.cpp sont l'équivalent 
+exact des tests Python réalisés et décrits ci-dessus.
+
+L'équivalence passe par SCOPED_TRACE (subTest en Python) et EXPECT_NEAR (assertAlmostEqual en Python).
+
 Lancer les tests
 ----------------
 
@@ -149,6 +157,12 @@ Docker du projet. Docker Desktop doit être lancé.
 
    cd mujoco/five_bars_ws
    docker/start.sh bash -c "cd /ws && export PYTHONPATH=/ws/src/five_bars_mujoco:/ws/src/five_bars_kinematics:\$PYTHONPATH && python3 -m unittest discover -s src/five_bars_kinematics/test -p 'test_*.py' -v"
+
+Les tests C++ se lancent avec la commande suivante, sans exigence supplémentaire :
+
+.. code-block:: bash
+  cd mujoco/five_bars_ws
+  docker/start.sh bash -c "cd /ws && source /opt/ros/jazzy/setup.bash && colcon build --packages-select five_bars_kinematics --cmake-args -DCMAKE_BUILD_TYPE=RelWithDebInfo && ./build/five_bars_kinematics/test_kinematics_cpp"
 
 Le résultat attendu est ``Ran 15 tests ... OK``. Pour lancer l'ensemble des tests du
 projet comme le fait l'intégration continue :
