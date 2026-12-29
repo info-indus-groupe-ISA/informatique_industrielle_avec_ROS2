@@ -1,0 +1,436 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation et dessin &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Essais sur la maquette réelle" href="doc_maquette.html" />
+    <link rel="prev" title="URDF et affichage dans RViz" href="doc_urdf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="doc_index.html">Projet Stéphane Hakim Ilkan</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="doc_mecanique.html">Description mécanique</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_urdf.html">URDF et affichage dans RViz</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Simulation et dessin</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#le-simulateur">Le simulateur</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#le-programme-de-dessin">Le programme de dessin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resultats">Résultats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ecrire-un-mot">Écrire un mot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#le-test-des-butees">Le test des butées</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#avant-de-revenir-sur-la-maquette">Avant de revenir sur la maquette</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="doc_maquette.html">Essais sur la maquette réelle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_modele.html">Modèle géométrique</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_tests.html">Tests</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+      <li class="breadcrumb-item active">Simulation et dessin</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Documentation_ajoutee/doc_simulation.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="simulation-et-dessin">
+<h1>Simulation et dessin<a class="headerlink" href="#simulation-et-dessin" title="Lien vers cette rubrique"></a></h1>
+<p>Lors de la première séance sur la maquette réelle, le 16 décembre, un mouvement a
+envoyé le bras rapidement vers l’espace entre les deux moteurs. Nous avons coupé
+l’alimentation. Nous avons alors décidé de tout valider <strong>en simulation</strong> avant de
+revenir sur la maquette : les consignes, les trajectoires et les limites. Cette page
+décrit le simulateur, le programme de dessin que nous avons écrit et les résultats
+obtenus.</p>
+<section id="le-simulateur">
+<h2>Le simulateur<a class="headerlink" href="#le-simulateur" title="Lien vers cette rubrique"></a></h2>
+<p>Le simulateur du cours (paquet <code class="docutils literal notranslate"><span class="pre">five_bars_mujoco</span></code>) repose sur <strong>MuJoCo</strong>. Son modèle,
+<code class="docutils literal notranslate"><span class="pre">five_bars_description/mjcf/five_bars.xml</span></code>, est généré à partir de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>
+et des mêmes maillages que l’URDF (voir <a class="reference internal" href="doc_urdf.html"><span class="doc">URDF et affichage dans RViz</span></a>). Contrairement à l’URDF,
+MuJoCo sait représenter une chaîne fermée : le pivot <span class="math notranslate nohighlight">\(A_3\)</span> y est une contrainte
+qui maintient ensemble les deux repères <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code> et <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Élément du modèle</p></th>
+<th class="head"><p>Valeur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>pas de temps</p></td>
+<td><p>1 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>moteurs <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span></p></td>
+<td><p>asservissements de position, couple limité à ±1,5 N·m</p></td>
+</tr>
+<tr class="row-even"><td><p>vitesse des consignes</p></td>
+<td><p>6 rad/s au plus (comme <em>Moving Speed</em>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>bornes des consignes</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_1\)</span> de 30° à 170°, <span class="math notranslate nohighlight">\(q_4\)</span> de 10° à 150°</p></td>
+</tr>
+<tr class="row-even"><td><p>contacts</p></td>
+<td><p>butées et tiges du côté droit seulement</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les asservissements ont une raideur de 8 N·m/rad et un amortissement de
+0,16 N·m·s/rad. Le couple maximal et la limitation de vitesse reprennent ceux d’un
+AX-12A. Les bornes sont celles de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>, et les contacts sont détaillés
+dans <a class="reference internal" href="doc_mecanique.html"><span class="doc">Description mécanique</span></a>.</p>
+<p>Le simulateur reçoit les consignes <span class="math notranslate nohighlight">\((q_1, q_4)\)</span> sur
+<code class="docutils literal notranslate"><span class="pre">/five_bars/joint_commands</span></code> et publie l’état des moteurs et la position du stylo. Le
+vrai robot utilisera les mêmes topics. Un programme qui marche en simulation pourra
+donc être lancé tel quel sur la maquette.</p>
+<p>Pour lancer la simulation, dans un terminal de la machine, depuis
+<code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh<span class="w"> </span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>sim_gui.launch.py<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>Trois fenêtres s’ouvrent : la vue MuJoCo, RViz et les curseurs, qui envoient des
+consignes à la main.</p>
+</section>
+<section id="le-programme-de-dessin">
+<h2>Le programme de dessin<a class="headerlink" href="#le-programme-de-dessin" title="Lien vers cette rubrique"></a></h2>
+<p>Le paquet <code class="docutils literal notranslate"><span class="pre">five_bars_drawing</span></code>, que nous avons ajouté, fait dessiner une forme au
+pantographe. Il réutilise les fonctions d’Ilkan (<code class="docutils literal notranslate"><span class="pre">five_bars_kinematics</span></code>) : le modèle
+géométrique inverse et les formes <code class="docutils literal notranslate"><span class="pre">cercle</span></code>, <code class="docutils literal notranslate"><span class="pre">carre</span></code> et <code class="docutils literal notranslate"><span class="pre">segment</span></code>. Trois formes
+sont prêtes, dans la zone utilisée par les tests du cours. Leurs points sont espacés
+d’environ 1 mm :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 15.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Forme</p></th>
+<th class="head"><p>Position dans <span class="math notranslate nohighlight">\(R_0\)</span></p></th>
+<th class="head"><p>Points</p></th>
+<th class="head"><p>Angles nécessaires</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cercle</span></code></p></td>
+<td><p>centre (50 ; 150) mm, rayon 20 mm</p></td>
+<td><p>121</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_1\)</span> 121–150°, <span class="math notranslate nohighlight">\(q_4\)</span> 29–60°</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">carre</span></code></p></td>
+<td><p>coin (30 ; 130) mm, côté 40 mm</p></td>
+<td><p>161</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_1\)</span> 115–157°, <span class="math notranslate nohighlight">\(q_4\)</span> 22–67°</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">segment</span></code></p></td>
+<td><p>de (20 ; 150) à (80 ; 150) mm</p></td>
+<td><p>61</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_1\)</span> 119–151°, <span class="math notranslate nohighlight">\(q_4\)</span> 27–64°</p></td>
+</tr>
+</tbody>
+</table>
+<p>Le nœud <code class="docutils literal notranslate"><span class="pre">five_bars_draw</span></code> :</p>
+<ol class="arabic simple">
+<li><p>calcule les angles de chaque point avec le modèle géométrique inverse. Il <strong>refuse
+le dessin</strong> si un seul point est hors d’atteinte ou hors des bornes des moteurs :
+rien n’est envoyé ;</p></li>
+<li><p>envoie le premier point pendant 2 s, pour que le stylo le rejoigne ;</p></li>
+<li><p>envoie ensuite un point toutes les 0,05 s, et enregistre la position du stylo
+publiée sur <code class="docutils literal notranslate"><span class="pre">/five_bars/pen_position</span></code> ;</p></li>
+<li><p>écrit le résultat dans <code class="docutils literal notranslate"><span class="pre">src/resultats_dessin/</span></code> : la position du stylo au cours du
+temps (<code class="docutils literal notranslate"><span class="pre">&lt;forme&gt;.csv</span></code>) et une image (<code class="docutils literal notranslate"><span class="pre">&lt;forme&gt;.svg</span></code>). Il affiche aussi l’écart
+maximal entre le dessin obtenu et le tracé voulu.</p></li>
+</ol>
+<p>Avec la simulation lancée, dans un second terminal :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh
+ros2<span class="w"> </span>run<span class="w"> </span>five_bars_drawing<span class="w"> </span>draw<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>forme:<span class="o">=</span>carre
+</pre></div>
+</div>
+</section>
+<section id="resultats">
+<h2>Résultats<a class="headerlink" href="#resultats" title="Lien vers cette rubrique"></a></h2>
+<p>Le nœud lancé avec la simulation donne les trois dessins ci-dessous. Le tracé voulu est
+en bleu, avec un trait de 0,4 mm, et le dessin obtenu en rouge. Le trait rouge reste
+dans le trait bleu.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.0%" />
+<col style="width: 33.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Cercle</p></th>
+<th class="head"><p>Carré</p></th>
+<th class="head"><p>Segment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><a class="reference internal image-reference" href="../_images/dessin_cercle.svg"><img alt="../_images/dessin_cercle.svg" src="../_images/dessin_cercle.svg" style="width: 220px;" />
+</a>
+</td>
+<td><a class="reference internal image-reference" href="../_images/dessin_carre.svg"><img alt="../_images/dessin_carre.svg" src="../_images/dessin_carre.svg" style="width: 220px;" />
+</a>
+</td>
+<td><a class="reference internal image-reference" href="../_images/dessin_segment.svg"><img alt="../_images/dessin_segment.svg" src="../_images/dessin_segment.svg" style="width: 230px;" />
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Pour mesurer l’écart, le test automatique <code class="docutils literal notranslate"><span class="pre">five_bars_drawing/test/test_dessin_simulation.py</span></code>
+refait les trois dessins dans la simulation, sans affichage et à la même cadence. Il
+relève la position du stylo toutes les 5 ms :</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/simulation_ecarts.png"><img alt="Écart entre le stylo et le tracé voulu pendant les trois dessins" src="../_images/simulation_ecarts.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 23 </span><span class="caption-text">Écart entre la pointe du stylo et le tracé voulu, pendant chacun des trois dessins.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 18.0%" />
+<col style="width: 19.0%" />
+<col style="width: 19.0%" />
+<col style="width: 19.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Forme</p></th>
+<th class="head"><p>Durée</p></th>
+<th class="head"><p>Écart maximal</p></th>
+<th class="head"><p>Écart moyen</p></th>
+<th class="head"><p>Arrivée</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cercle</p></td>
+<td><p>6,05 s</p></td>
+<td><p>48 µm</p></td>
+<td><p>15 µm</p></td>
+<td><p>exacte</p></td>
+</tr>
+<tr class="row-odd"><td><p>carré</p></td>
+<td><p>8,05 s</p></td>
+<td><p>93 µm</p></td>
+<td><p>6 µm</p></td>
+<td><p>exacte</p></td>
+</tr>
+<tr class="row-even"><td><p>segment</p></td>
+<td><p>3,05 s</p></td>
+<td><p>50 µm</p></td>
+<td><p>6 µm</p></td>
+<td><p>exacte</p></td>
+</tr>
+</tbody>
+</table>
+<p>Constats :</p>
+<ul class="simple">
+<li><p>le stylo ne s’écarte <strong>jamais de plus de 0,1 mm</strong> du tracé. Le test exige moins de
+1 mm pendant le dessin et moins de 0,5 mm à l’arrivée ;</p></li>
+<li><p>l’écart oscille à chaque nouveau point : les moteurs repartent, le stylo quitte un
+instant le tracé, puis y revient ;</p></li>
+<li><p>les plus grands écarts apparaissent au départ et dans les coins du carré, quand la
+direction change brusquement. Le plus grand est atteint au coin supérieur droit ;</p></li>
+<li><p>le stylo s’arrête exactement sur le dernier point, à moins d’un nanomètre.</p></li>
+</ul>
+<p>Ces chiffres valent pour le robot simulé, dont la géométrie est parfaite et dont les
+moteurs n’ont ni jeu ni zone morte. Ils montrent que la chaîne de calcul est juste :
+modèle géométrique inverse, consignes et cadence. Ils ne disent rien de la précision
+de la maquette réelle.</p>
+</section>
+<section id="ecrire-un-mot">
+<h2>Écrire un mot<a class="headerlink" href="#ecrire-un-mot" title="Lien vers cette rubrique"></a></h2>
+<p>Un autre groupe a fait écrire INSA à son pantographe. Nous avons repris l’idée avec
+MECATRONIQUE. La difficulté : le stylo ne peut pas se lever, donc tout le mot doit être
+<strong>un seul chemin continu</strong>.</p>
+<p>Nous avons écrit pour cela une police à un seul trait (<code class="docutils literal notranslate"><span class="pre">five_bars_drawing/lettres.py</span></code>,
+lettres A C E I M N O Q R S T U) :</p>
+<ul class="simple">
+<li><p>chaque lettre est un chemin qui commence en bas à gauche et finit sur la ligne de base,
+à droite ;</p></li>
+<li><p>quand il le faut, le chemin repasse sur un trait déjà dessiné, ce qui ne se voit pas.
+Par exemple, le E monte, fait sa barre du haut, redescend, fait celle du milieu et
+revient ;</p></li>
+<li><p>les lettres sont reliées par la ligne de base : le mot paraît souligné entre les
+lettres.</p></li>
+</ul>
+<p>Le mot mesure 9,8 hauteurs de lettre de long. Nous avons cherché la plus grande taille et
+la meilleure position où tout le chemin reste atteignable : des lettres de <strong>12 mm</strong>, coin
+bas-gauche en (2 ; 174) mm. À cette place, les angles restent à au moins 14° des bornes des
+moteurs et des butées (<span class="math notranslate nohighlight">\(q_1\)</span> de 66° à 143°, <span class="math notranslate nohighlight">\(q_4\)</span> de 25° à 99°).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>five_bars_drawing<span class="w"> </span>draw<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>forme:<span class="o">=</span>mecatronique
+</pre></div>
+</div>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/mecatronique.svg"><img alt="Le mot MECATRONIQUE dessiné dans la simulation" src="../_images/mecatronique.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 24 </span><span class="caption-text">MECATRONIQUE dessiné dans la simulation : 777 points, 39 s. Écart au tracé voulu de
+0,11 mm au plus, et de 8 µm en moyenne.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>Le test <code class="docutils literal notranslate"><span class="pre">test_dessin_simulation.py</span></code> dessine aussi ce mot et vérifie que son chemin est
+continu, avec moins de 1 mm entre deux points. Sur la maquette réelle, le mot ne tient
+pas encore dans la zone de dessin (voir <a class="reference internal" href="doc_maquette.html"><span class="doc">Essais sur la maquette réelle</span></a>). Le trajet du stylo vers le
+premier point se verrait aussi sur le papier.</p>
+</section>
+<section id="le-test-des-butees">
+<h2>Le test des butées<a class="headerlink" href="#le-test-des-butees" title="Lien vers cette rubrique"></a></h2>
+<p>Le test <code class="docutils literal notranslate"><span class="pre">five_bars_mujoco/test/test_butees.py</span></code> vérifie le comportement du modèle aux
+butées (voir <a class="reference internal" href="doc_mecanique.html"><span class="doc">Description mécanique</span></a>) :</p>
+<ul class="simple">
+<li><p>les butées sont présentes dans le modèle ;</p></li>
+<li><p>elles touchent la tige du bras droit aux bons angles ;</p></li>
+<li><p>commandé à 140°, le bras droit s’arrête vers 114° ;</p></li>
+<li><p>l’avant-bras droit est arrêté, bras presque tendus ;</p></li>
+<li><p>aucun contact n’a lieu dans la zone de dessin.</p></li>
+</ul>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/butee_rviz.png"><img alt="Le bras arrêté par la butée, vu dans RViz" src="../_images/butee_rviz.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 25 </span><span class="caption-text">Le même essai dans RViz : la consigne est de 140°, mais RViz montre le bras arrêté
+contre la butée. RViz affiche en effet l’état mesuré des moteurs, pas la consigne.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>L’ensemble des tests se lance avec <code class="docutils literal notranslate"><span class="pre">docker/start.sh</span> <span class="pre">test</span></code>. Tous les tests Python
+passent. Les 9 échecs restants concernent tous la version C++ du modèle géométrique
+(<code class="docutils literal notranslate"><span class="pre">five_bars_kinematics/src/kinematics.cpp</span></code>), qui n’est pas encore écrite.</p>
+</section>
+<section id="avant-de-revenir-sur-la-maquette">
+<h2>Avant de revenir sur la maquette<a class="headerlink" href="#avant-de-revenir-sur-la-maquette" title="Lien vers cette rubrique"></a></h2>
+<p>La simulation ne représente pas tout. Sur la maquette réelle, il faudra tenir compte :</p>
+<ul class="simple">
+<li><p>de la <strong>zone morte</strong> des capteurs AX-12A. Le 16 décembre, sur notre maquette, nous
+n’avons pu mesurer <span class="math notranslate nohighlight">\(q_4\)</span> qu’entre 0° et 33° environ, à cause de l’orientation
+des palonniers. Or les trois formes demandent <span class="math notranslate nohighlight">\(q_4\)</span> jusqu’à 60–67°. Il faudra
+réorienter les palonniers ou déplacer les dessins ;</p></li>
+<li><p>de la <strong>vitesse</strong> : il faut fixer une vitesse modérée sur les moteurs avant le
+premier mouvement, et rejoindre la position de départ en petits pas ;</p></li>
+<li><p>des <strong>cotes réelles</strong>, qui peuvent différer de la CAO, du jeu dans les pivots et du
+frottement du stylo sur le papier.</p></li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Paquets <code class="docutils literal notranslate"><span class="pre">five_bars_mujoco</span></code> (simulateur, cours) et <code class="docutils literal notranslate"><span class="pre">five_bars_drawing</span></code> (nœud de
+dessin et test, ajoutés par nous).</p></li>
+<li><p>Modèle MuJoCo : <code class="docutils literal notranslate"><span class="pre">five_bars_description/mjcf/five_bars.xml</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="doc_urdf.html" class="btn btn-neutral float-left" title="URDF et affichage dans RViz" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="doc_maquette.html" class="btn btn-neutral float-right" title="Essais sur la maquette réelle" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

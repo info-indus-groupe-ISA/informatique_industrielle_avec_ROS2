@@ -1,0 +1,414 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URDF et affichage dans RViz &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Simulation et dessin" href="doc_simulation.html" />
+    <link rel="prev" title="Description mécanique" href="doc_mecanique.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="doc_index.html">Projet Stéphane Hakim Ilkan</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="doc_mecanique.html">Description mécanique</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">URDF et affichage dans RViz</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#une-seule-source-pour-la-geometrie">Une seule source pour la géométrie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#l-arbre-des-liens-et-des-liaisons">L’arbre des liens et des liaisons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#la-boucle-fermee-en-a3">La boucle fermée en A3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-butees-des-liens-a-part">Les butées, des liens à part</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#variante-ros2-control">Variante ros2_control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#affichage-dans-rviz">Affichage dans RViz</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="doc_simulation.html">Simulation et dessin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_maquette.html">Essais sur la maquette réelle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_modele.html">Modèle géométrique</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_tests.html">Tests</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+      <li class="breadcrumb-item active">URDF et affichage dans RViz</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Documentation_ajoutee/doc_urdf.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="urdf-et-affichage-dans-rviz">
+<h1>URDF et affichage dans RViz<a class="headerlink" href="#urdf-et-affichage-dans-rviz" title="Lien vers cette rubrique"></a></h1>
+<p>L’URDF décrit le robot pour ROS 2 : ses liens, les liaisons qui les relient et leurs
+maillages. <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> s’en sert pour calculer la position de chaque
+lien (les repères TF) à partir des angles des pivots, et RViz pour afficher le robot.
+Le simulateur MuJoCo utilise son propre modèle, le MJCF. Les deux modèles sont
+générés à partir des mêmes fichiers.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/urdf_rviz.png"><img alt="Le pantographe affiché dans RViz" src="../_images/urdf_rviz.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 19 </span><span class="caption-text">Le pantographe dans RViz, en configuration de référence (bouton <em>Home</em>). Le cylindre
+rouge est la pointe du stylo, les deux petits plots orange sont les butées.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<section id="une-seule-source-pour-la-geometrie">
+<h2>Une seule source pour la géométrie<a class="headerlink" href="#une-seule-source-pour-la-geometrie" title="Lien vers cette rubrique"></a></h2>
+<p>Toutes les cotes sont dans <code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code> (voir
+<a class="reference internal" href="doc_mecanique.html"><span class="doc">Description mécanique</span></a>). Aucun autre fichier ne les répète. Les fichiers du paquet
+<code class="docutils literal notranslate"><span class="pre">five_bars_description</span></code> :</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">config/geometry.yaml</span></code></dt><dd><p>Longueurs, décalage du stylo, bornes des moteurs, configuration de référence, butées.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">urdf/five_bars.urdf.xacro</span></code></dt><dd><p>Modèle URDF paramétré, qui lit <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> (<code class="docutils literal notranslate"><span class="pre">xacro.load_yaml</span></code>). Le fichier
+de lancement le convertit en URDF au démarrage.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">tools/generate_models.py</span></code></dt><dd><p>Écrit le modèle MuJoCo <code class="docutils literal notranslate"><span class="pre">mjcf/five_bars.xml</span></code> à partir de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>. Il faut
+le relancer après chaque modification de la géométrie.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">meshes/*.stl</span></code></dt><dd><p>Maillages des pièces, partagés par l’URDF et le MJCF.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">tools/convert_cad.py</span></code> et <code class="docutils literal notranslate"><span class="pre">tools/check_meshes.py</span></code></dt><dd><p>Conversion des pièces de la CAO en maillages utilisables, puis vérification.</p>
+</dd>
+</dl>
+<p>Les maillages doivent respecter trois règles, vérifiées par <code class="docutils literal notranslate"><span class="pre">check_meshes.py</span></code> :</p>
+<ul class="simple">
+<li><p>l’unité est le <strong>mètre</strong>, alors que la CAO exporte en millimètres ;</p></li>
+<li><p>chaque maillage est exprimé dans le <strong>repère de son lien</strong> : origine sur le pivot
+proximal, <span class="math notranslate nohighlight">\(x\)</span> le long du bras, <span class="math notranslate nohighlight">\(z\)</span> vers le haut. Le bâti et les butées
+sont exprimés dans <span class="math notranslate nohighlight">\(R_0\)</span> ;</p></li>
+<li><p>un fichier STL a au plus <strong>200 000 faces</strong>, limite du lecteur STL de MuJoCo.</p></li>
+</ul>
+<p>Le passage du repère de la CAO à <span class="math notranslate nohighlight">\(R_0\)</span> ne comporte aucune translation verticale.
+C’est pourquoi les axes des moteurs sont à <span class="math notranslate nohighlight">\(z = 85\)</span> mm dans le modèle, et non
+à <span class="math notranslate nohighlight">\(z = 0\)</span>.</p>
+</section>
+<section id="l-arbre-des-liens-et-des-liaisons">
+<h2>L’arbre des liens et des liaisons<a class="headerlink" href="#l-arbre-des-liens-et-des-liaisons" title="Lien vers cette rubrique"></a></h2>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/urdf_arbre.png"><img alt="Arbre des liens et des liaisons de l'URDF" src="../_images/urdf_arbre.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 20 </span><span class="caption-text">Arbre de l’URDF. Trait plein : pivot ; tirets : liaison fixe. Le pivot <span class="math notranslate nohighlight">\(A_3\)</span>,
+en pointillés rouges, n’existe pas dans l’URDF.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 22.0%" />
+<col style="width: 28.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Liaison</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Parent → enfant</p></th>
+<th class="head"><p>Placée en</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joint_q1</span></code></p></td>
+<td><p>pivot actif</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">base</span></code> → <code class="docutils literal notranslate"><span class="pre">link1</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">joint_A2</span></code></p></td>
+<td><p>pivot passif</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link1</span></code> → <code class="docutils literal notranslate"><span class="pre">link2</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joint_q4</span></code></p></td>
+<td><p>pivot actif</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">base</span></code> → <code class="docutils literal notranslate"><span class="pre">link4</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_5\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">joint_A4</span></code></p></td>
+<td><p>pivot passif</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link4</span></code> → <code class="docutils literal notranslate"><span class="pre">link3</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pen_fixed</span></code></p></td>
+<td><p>fixe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link2</span></code> → <code class="docutils literal notranslate"><span class="pre">pen_tip</span></code></p></td>
+<td><p>stylo</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A3_link2_fixed</span></code></p></td>
+<td><p>fixe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link2</span></code> → <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_3\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A3_link3_fixed</span></code></p></td>
+<td><p>fixe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link3</span></code> → <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stopper_01_fixed</span></code></p></td>
+<td><p>fixe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">base</span></code> → <code class="docutils literal notranslate"><span class="pre">stopper_01</span></code></p></td>
+<td><p>butée</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stopper_02_fixed</span></code></p></td>
+<td><p>fixe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">base</span></code> → <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code></p></td>
+<td><p>butée</p></td>
+</tr>
+</tbody>
+</table>
+<p>Chaque liaison est placée par une origine dans le repère du parent :
+<span class="math notranslate nohighlight">\((l_1, 0, 0)\)</span> pour <span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\((l_0, 0, 0)\)</span> pour <span class="math notranslate nohighlight">\(A_5\)</span>,
+<span class="math notranslate nohighlight">\((l_4, 0, 0)\)</span> pour <span class="math notranslate nohighlight">\(A_4\)</span>, et <span class="math notranslate nohighlight">\((l_2 + p_x,\ p_y,\ 48\ \text{mm})\)</span>
+pour la pointe du stylo. Les pivots actifs sont bornés comme dans <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> :
+<span class="math notranslate nohighlight">\(q_1\)</span> de 30° à 170°, <span class="math notranslate nohighlight">\(q_4\)</span> de 10° à 150°.</p>
+<p>Les quatre pivots ont pour axe <span class="math notranslate nohighlight">\(\vec z\)</span>. Les deux pivots actifs portent aussi les
+caractéristiques des AX-12A : couple maximal 1,5 N·m et vitesse maximale 6 rad/s
+(59 tr/min).</p>
+<p><strong>Convention des angles.</strong> Le repère de chaque lien a son origine sur le pivot proximal
+et son axe <span class="math notranslate nohighlight">\(x\)</span> le long du bras. Avec cette convention :</p>
+<ul class="simple">
+<li><p>les valeurs de <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> et <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code> <strong>sont</strong> les angles absolus <span class="math notranslate nohighlight">\(q_1\)</span>
+et <span class="math notranslate nohighlight">\(q_4\)</span> du schéma, mesurés depuis <span class="math notranslate nohighlight">\(\vec x_0\)</span> ;</p></li>
+<li><p>les valeurs de <code class="docutils literal notranslate"><span class="pre">joint_A2</span></code> et <code class="docutils literal notranslate"><span class="pre">joint_A4</span></code> sont des angles <strong>relatifs</strong>. Par
+exemple, l’angle absolu de <code class="docutils literal notranslate"><span class="pre">link2</span></code> vaut <span class="math notranslate nohighlight">\(q_1 + q_{A2}\)</span>. Dans la configuration
+de référence, <span class="math notranslate nohighlight">\(q_1 = 90°\)</span> et <span class="math notranslate nohighlight">\(q_{A2} = -39{,}49°\)</span> : <code class="docutils literal notranslate"><span class="pre">link2</span></code> fait donc
+50,51° avec <span class="math notranslate nohighlight">\(\vec x_0\)</span>.</p></li>
+</ul>
+</section>
+<section id="la-boucle-fermee-en-a3">
+<h2>La boucle fermée en A3<a class="headerlink" href="#la-boucle-fermee-en-a3" title="Lien vers cette rubrique"></a></h2>
+<p>Un URDF ne sait décrire qu’un <strong>arbre</strong> : chaque lien a un seul parent. Or le pantographe
+est une chaîne fermée. Le pivot <span class="math notranslate nohighlight">\(A_3\)</span> n’est donc pas déclaré : <code class="docutils literal notranslate"><span class="pre">link3</span></code> n’est pas
+rattaché à <code class="docutils literal notranslate"><span class="pre">link2</span></code>. Les repères vides <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code> et <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code> marquent
+l’emplacement de <span class="math notranslate nohighlight">\(A_3\)</span> sur chacun des deux avant-bras.</p>
+<p>Pour publier les repères, <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> a besoin des angles des <strong>quatre</strong>
+pivots. Or seuls <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span> sont mesurés, par les moteurs. Les angles
+passifs sont calculés par le nœud <code class="docutils literal notranslate"><span class="pre">five_bars_state_updater</span></code>. À chaque message
+contenant <span class="math notranslate nohighlight">\((q_1, q_4)\)</span>, il :</p>
+<ol class="arabic simple">
+<li><p>impose <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span> à sa propre copie du modèle MuJoCo ;</p></li>
+<li><p>cherche les angles de <span class="math notranslate nohighlight">\(A_2\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span> qui font coïncider les deux côtés
+de <span class="math notranslate nohighlight">\(A_3\)</span> (méthode de Newton). Il part de la solution précédente, et reste
+ainsi dans la même configuration d’assemblage (coudes vers l’extérieur) ;</p></li>
+<li><p>publie les quatre angles sur <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>, et la position du stylo sur
+<code class="docutils literal notranslate"><span class="pre">/five_bars/pen_position</span></code>.</p></li>
+</ol>
+<p>Le même nœud fonctionne avec la simulation et avec le vrai robot, puisqu’il n’a besoin
+que de <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span>.</p>
+<p>Nous avons vérifié la fermeture hors de ROS, en recalculant avec l’URDF la position des
+deux repères <span class="math notranslate nohighlight">\(A_3\)</span>. Le test couvre 169 configurations (<span class="math notranslate nohighlight">\(q_1\)</span> de 90° à 150°,
+<span class="math notranslate nohighlight">\(q_4\)</span> de 20° à 80°, par pas de 5°), atteintes par un chemin continu depuis la
+configuration de référence. L’écart maximal entre <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code> et <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code> est de
+<strong>0,09 nm</strong> : c’est la précision du calcul. En revanche, une consigne qui saute d’un coup
+loin de la position actuelle peut faire converger le calcul vers l’autre configuration
+d’assemblage, avec les coudes inversés. En pratique, les angles varient continûment :
+le simulateur limite la vitesse des moteurs à 6 rad/s, et les vrais moteurs ont eux aussi
+une vitesse limitée.</p>
+</section>
+<section id="les-butees-des-liens-a-part">
+<h2>Les butées, des liens à part<a class="headerlink" href="#les-butees-des-liens-a-part" title="Lien vers cette rubrique"></a></h2>
+<p>Chaque butée est un lien fixé à <code class="docutils literal notranslate"><span class="pre">base</span></code>, avec son repère à son centre. Il porte deux
+éléments :</p>
+<ul class="simple">
+<li><p>pour l’affichage, son maillage (orange) ;</p></li>
+<li><p>pour la collision, une boîte de 4 × 4 × 35 mm.</p></li>
+</ul>
+<p>Nous avions d’abord ajouté les butées comme visuels supplémentaires de <code class="docutils literal notranslate"><span class="pre">base</span></code>. Elles
+apparaissaient alors en gris dans RViz. RViz affiche en effet tous les visuels d’un même
+lien avec la couleur du premier : c’est le code de RViz, que nous avons vérifié. D’où un
+lien par butée.</p>
+<p>Les contacts avec les butées sont calculés par MuJoCo. Les boîtes de collision de l’URDF
+ne servent ni à <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> ni à RViz : elles ne s’affichent que si l’on
+coche <em>Collision Enabled</em>.</p>
+</section>
+<section id="variante-ros2-control">
+<h2>Variante ros2_control<a class="headerlink" href="#variante-ros2-control" title="Lien vers cette rubrique"></a></h2>
+<p>L’argument <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> du fichier xacro, vrai par défaut, ajoute la balise
+<code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code>. Elle ne déclare que <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> et <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code>, avec une commande
+en position bornée par les limites de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>. Le <em>hardware interface</em>
+<code class="docutils literal notranslate"><span class="pre">five_bars_hardware/MujocoTopicSystem</span></code> communique avec le simulateur par les mêmes
+topics que les curseurs. Le lancement <code class="docutils literal notranslate"><span class="pre">sim_gui.launch.py</span></code> utilisé ici passe
+<code class="docutils literal notranslate"><span class="pre">ros2_control:=false</span></code>.</p>
+</section>
+<section id="affichage-dans-rviz">
+<h2>Affichage dans RViz<a class="headerlink" href="#affichage-dans-rviz" title="Lien vers cette rubrique"></a></h2>
+<p>Dans un terminal de la machine (hors du conteneur), depuis <code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh<span class="w"> </span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>sim_gui.launch.py<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/ros_graphe.png"><img alt="Nœuds et topics qui alimentent RViz" src="../_images/ros_graphe.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 21 </span><span class="caption-text">Les cinq nœuds lancés et les topics qui les relient. Ellipses : nœuds ;
+rectangles : topics ; note jaune : fichiers lus au lancement.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>La configuration <code class="docutils literal notranslate"><span class="pre">five_bars_bringup/rviz/five_bars.rviz</span></code> utilise <code class="docutils literal notranslate"><span class="pre">base</span></code> comme repère
+fixe et quatre affichages :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Affichage</p></th>
+<th class="head"><p>Contenu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Grid</em></p></td>
+<td><p>grille du plan <span class="math notranslate nohighlight">\((x_0, y_0)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>RobotModel</em></p></td>
+<td><p>le robot, d’après l’URDF publié sur <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> et les repères de
+<code class="docutils literal notranslate"><span class="pre">/tf</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><em>TF</em></p></td>
+<td><p>les repères de tous les liens, avec leur nom</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Pen</em></p></td>
+<td><p>la position du stylo publiée sur <code class="docutils literal notranslate"><span class="pre">/five_bars/pen_position</span></code> (point rouge)</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/urdf_rviz_liens.png"><img alt="Liste des liens dans RViz" src="../_images/urdf_rviz_liens.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 22 </span><span class="caption-text">Le panneau <em>RobotModel</em> liste les dix liens de l’URDF. <code class="docutils literal notranslate"><span class="pre">A3_link2</span></code> et <code class="docutils literal notranslate"><span class="pre">A3_link3</span></code>
+sont grisés parce qu’ils n’ont pas de géométrie. Les repères TF sont affichés.</span><a class="headerlink" href="#id4" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>Topics présents pendant la simulation (<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code>) :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/five_bars/joint_commands               consignes [q1, q4] (curseurs)
+/five_bars/pen_position                 position du stylo (state_updater)
+/five_bars/sim/actuated_joint_states    q1, q4 mesurés (simulateur)
+/five_bars/sim/joint_states             les 4 pivots, valeurs exactes du simulateur
+/five_bars/sim/pen_position             position du stylo selon le simulateur
+/joint_states                           les 4 pivots (state_updater)
+/robot_description                      l'URDF
+/tf, /tf_static                         repères des liens mobiles et fixes
+/parameter_events, /rosout              topics internes de ROS 2
+</pre></div>
+</div>
+<p>Les topics <code class="docutils literal notranslate"><span class="pre">/five_bars/sim/joint_states</span></code> et <code class="docutils literal notranslate"><span class="pre">/five_bars/sim/pen_position</span></code> donnent
+les valeurs exactes du simulateur. Ils ne servent pas à l’affichage, mais permettent de
+contrôler le calcul de <code class="docutils literal notranslate"><span class="pre">state_updater</span></code>.</p>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Page du cours <a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html"><span class="doc">Génération de la description URDF du système 5 barres</span></a>.</p></li>
+<li><p>Fichiers <code class="docutils literal notranslate"><span class="pre">five_bars_description/urdf/five_bars.urdf.xacro</span></code>,
+<code class="docutils literal notranslate"><span class="pre">five_bars_mujoco/five_bars_mujoco/state_updater_node.py</span></code> et
+<code class="docutils literal notranslate"><span class="pre">five_bars_bringup/launch/sim_gui.launch.py</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="doc_mecanique.html" class="btn btn-neutral float-left" title="Description mécanique" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="doc_simulation.html" class="btn btn-neutral float-right" title="Simulation et dessin" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

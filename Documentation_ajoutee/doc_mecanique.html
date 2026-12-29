@@ -1,0 +1,492 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Description mécanique &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="URDF et affichage dans RViz" href="doc_urdf.html" />
+    <link rel="prev" title="Projet Stéphane Hakim Ilkan" href="doc_index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="doc_index.html">Projet Stéphane Hakim Ilkan</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Description mécanique</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#les-pieces-et-leur-nom-dans-le-modele">Les pièces et leur nom dans le modèle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#architecture">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dimensions">Dimensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#etagement-en-hauteur">Étagement en hauteur</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#actionneurs">Actionneurs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-butees-du-bati">Les butées du bâti</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sources">Sources</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="doc_urdf.html">URDF et affichage dans RViz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_simulation.html">Simulation et dessin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_maquette.html">Essais sur la maquette réelle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_modele.html">Modèle géométrique</a></li>
+<li class="toctree-l2"><a class="reference internal" href="doc_tests.html">Tests</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+      <li class="breadcrumb-item active">Description mécanique</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Documentation_ajoutee/doc_mecanique.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="description-mecanique">
+<h1>Description mécanique<a class="headerlink" href="#description-mecanique" title="Lien vers cette rubrique"></a></h1>
+<p>Le pantographe est un <strong>mécanisme plan à cinq barres</strong>. Deux moteurs fixés au bâti
+entraînent chacun un bras ; les trois autres articulations sont libres. La pointe du
+stylo, portée par l’avant-bras gauche, se déplace dans le plan de la feuille.</p>
+<p>Cette page décrit les pièces, leurs dimensions, leur disposition en hauteur, les
+actionneurs et les butées du bâti. Les équations du mécanisme sont dans la page
+<a class="reference internal" href="doc_modele.html"><span class="doc">Modèle géométrique</span></a>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/real_system_photo.png"><img alt="Photo de la maquette réelle" src="../_images/real_system_photo.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">La maquette réelle (photo du cours) : les deux servomoteurs Dynamixel AX-12A sont en
+bas de la photo, avec leurs palonniers blancs. Les bras et les avant-bras sont des
+tiges de Ø 5 mm reliées par des moyeux.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<section id="les-pieces-et-leur-nom-dans-le-modele">
+<h2>Les pièces et leur nom dans le modèle<a class="headerlink" href="#les-pieces-et-leur-nom-dans-le-modele" title="Lien vers cette rubrique"></a></h2>
+<p>Le modèle CAO du cours (conçu par M. Olivier Piccin) comporte cinq sous-ensembles. Le
+bâti est formé de deux plaques entretoisées qui portent les deux moteurs. Nous y
+ajoutons les deux butées, fournies comme pièces séparées, et la pointe du stylo, qui
+sert d’outil.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Pièce (CAO)</p></th>
+<th class="head"><p>Nom (URDF, MJCF)</p></th>
+<th class="head"><p>Rôle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BATI_ASM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">base</span></code></p></td>
+<td><p>bâti et moteurs, porte le repère <span class="math notranslate nohighlight">\(R_0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LINK1_ASM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link1</span></code></p></td>
+<td><p>bras gauche <span class="math notranslate nohighlight">\(A_1A_2\)</span>, moteur <span class="math notranslate nohighlight">\(q_1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LINK2_ASM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link2</span></code></p></td>
+<td><p>avant-bras gauche <span class="math notranslate nohighlight">\(A_2A_3\)</span>, <strong>porte le stylo</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LINK3_ASM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link3</span></code></p></td>
+<td><p>avant-bras droit <span class="math notranslate nohighlight">\(A_4A_3\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LINK4_ASM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link4</span></code></p></td>
+<td><p>bras droit <span class="math notranslate nohighlight">\(A_5A_4\)</span>, moteur <span class="math notranslate nohighlight">\(q_4\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stopper_01</span></code>, <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stopper_01</span></code>, <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code></p></td>
+<td><p>butées fixées au bâti</p></td>
+</tr>
+<tr class="row-even"><td><p>porte-stylo (partie de <code class="docutils literal notranslate"><span class="pre">link2</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pen_tip</span></code></p></td>
+<td><p>pointe du stylo : le point que l’on pilote</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/pantograph_step_model.png"><img alt="Modèle CAO du pantographe" src="../_images/pantograph_step_model.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Modèle CAO de l’assemblage. L’avant-bras gauche <code class="docutils literal notranslate"><span class="pre">link2</span></code>, en vert, porte le stylo.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="architecture">
+<h2>Architecture<a class="headerlink" href="#architecture" title="Lien vers cette rubrique"></a></h2>
+<p>Les cinq articulations sont des pivots d’axe vertical, parallèle à <span class="math notranslate nohighlight">\(\vec z_0\)</span> :</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A_1\)</span> et <span class="math notranslate nohighlight">\(A_5\)</span> sont fixés au bâti et <strong>motorisés</strong> (angles <span class="math notranslate nohighlight">\(q_1\)</span> et
+<span class="math notranslate nohighlight">\(q_4\)</span>, mesurés depuis <span class="math notranslate nohighlight">\(\vec x_0\)</span>) ;</p></li>
+<li><p><span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_3\)</span> et <span class="math notranslate nohighlight">\(A_4\)</span> sont <strong>passifs</strong>.</p></li>
+</ul>
+<p>Les barres forment une chaîne fermée <span class="math notranslate nohighlight">\(A_1 A_2 A_3 A_4 A_5\)</span>. Pour un mécanisme
+plan de <span class="math notranslate nohighlight">\(n = 5\)</span> solides (bâti compris) reliés par <span class="math notranslate nohighlight">\(p = 5\)</span> pivots, la mobilité
+vaut <span class="math notranslate nohighlight">\(m = 3(n-1) - 2p = 2\)</span>. Les deux moteurs suffisent donc à fixer la position
+du stylo dans le plan.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/mecanique_vue_dessus.png"><img alt="Vue de dessus du mécanisme avec les butées" src="../_images/mecanique_vue_dessus.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Vue de dessus, tracée à partir des maillages du modèle dans la configuration de
+référence de la CAO. En orange : les butées et les secteurs de <span class="math notranslate nohighlight">\(q_4\)</span> qu’elles
+interdisent. En pointillés : la zone où ont été faits les tests de dessin.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="dimensions">
+<h2>Dimensions<a class="headerlink" href="#dimensions" title="Lien vers cette rubrique"></a></h2>
+<p>Les longueurs ont été mesurées sur la CAO par ajustement de cercles sur les alésages des
+pivots (script <code class="docutils literal notranslate"><span class="pre">five_bars_description/tools/measure_cad.py</span></code>). Elles diffèrent de
+celles du schéma cinématique du cours :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Longueur</p></th>
+<th class="head"><p>Schéma du cours</p></th>
+<th class="head"><p>CAO (utilisée)</p></th>
+<th class="head"><p>Écart</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_0 = A_1A_5\)</span> (bâti)</p></td>
+<td><p>137,98 mm</p></td>
+<td><p>137,98 mm</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(l_1 = A_1A_2\)</span> (bras gauche)</p></td>
+<td><p>80,0 mm</p></td>
+<td><p>80,0 mm</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_2 = A_2A_3\)</span> (avant-bras gauche)</p></td>
+<td><p>146,3 mm</p></td>
+<td><p>157,0 mm</p></td>
+<td><p><strong>+10,7 mm</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(l_3 = A_4A_3\)</span> (avant-bras droit)</p></td>
+<td><p>146,3 mm</p></td>
+<td><p>147,0 mm</p></td>
+<td><p>+0,7 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_4 = A_5A_4\)</span> (bras droit)</p></td>
+<td><p>80,0 mm</p></td>
+<td><p>79,0 mm</p></td>
+<td><p>−1,0 mm</p></td>
+</tr>
+</tbody>
+</table>
+<p>Le schéma du cours est symétrique, la CAO ne l’est pas. Les maillages ne referment la
+chaîne en <span class="math notranslate nohighlight">\(A_3\)</span> qu’avec les cotes de la CAO : ce sont donc elles que contient
+<code class="docutils literal notranslate"><span class="pre">config/geometry.yaml</span></code>, la source unique de la géométrie pour l’URDF, le modèle
+MuJoCo et le modèle géométrique. Les cotes de la maquette réelle n’ont pas encore été
+relevées. Si un tracé réel s’écarte du tracé simulé, c’est la première chose à vérifier.</p>
+<p><strong>Le stylo n’est pas en</strong> <span class="math notranslate nohighlight">\(A_3\)</span>. Il est tenu par un alésage de Ø 12 mm du
+porte-stylo, sur <code class="docutils literal notranslate"><span class="pre">link2</span></code>. Dans le repère de cette barre (origine <span class="math notranslate nohighlight">\(A_3\)</span>, axe
+<span class="math notranslate nohighlight">\(x\)</span> de <span class="math notranslate nohighlight">\(A_2\)</span> vers <span class="math notranslate nohighlight">\(A_3\)</span>), il est en
+<span class="math notranslate nohighlight">\((p_x, p_y) = (-16\ \text{mm},\ +21\ \text{mm})\)</span>, c’est-à-dire 16 mm avant
+<span class="math notranslate nohighlight">\(A_3\)</span> et 21 mm vers l’extérieur. Le modèle géométrique en tient compte.</p>
+</section>
+<section id="etagement-en-hauteur">
+<h2>Étagement en hauteur<a class="headerlink" href="#etagement-en-hauteur" title="Lien vers cette rubrique"></a></h2>
+<p>Le mécanisme est plan, mais ses pièces sont à des hauteurs différentes pour pouvoir se
+croiser. Hauteurs relevées sur les maillages, dans <span class="math notranslate nohighlight">\(R_0\)</span> :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Élément</p></th>
+<th class="head"><p>Hauteur <span class="math notranslate nohighlight">\(z\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dessus de la plaque supérieure du bâti</p></td>
+<td><p>56 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>tiges de <code class="docutils literal notranslate"><span class="pre">link1</span></code> et <code class="docutils literal notranslate"><span class="pre">link3</span></code> (Ø 5 mm)</p></td>
+<td><p>axe à 68 mm (de 65,5 à 70,5 mm)</p></td>
+</tr>
+<tr class="row-even"><td><p>tiges de <code class="docutils literal notranslate"><span class="pre">link2</span></code> et <code class="docutils literal notranslate"><span class="pre">link4</span></code> (Ø 5 mm)</p></td>
+<td><p>axe à 82 mm (de 79,5 à 84,5 mm)</p></td>
+</tr>
+<tr class="row-odd"><td><p>butées (plots de 4 × 4 mm, enfoncés dans la plaque)</p></td>
+<td><p>de 48 à 83 mm, soit 27 mm au-dessus de la plaque</p></td>
+</tr>
+<tr class="row-even"><td><p>plan de référence des pivots dans le modèle</p></td>
+<td><p>85 mm</p></td>
+</tr>
+</tbody>
+</table>
+<p>En <span class="math notranslate nohighlight">\(A_2\)</span>, le bras gauche passe sous son avant-bras. En <span class="math notranslate nohighlight">\(A_4\)</span>, c’est l’inverse
+à droite : l’avant-bras passe sous le bras. Les deux niveaux de tiges sont à la hauteur
+des butées : une butée peut donc arrêter n’importe quelle tige qui passe sur elle. Pour
+cette raison, la vue de dessus suffit à savoir quelles pièces les butées peuvent toucher.</p>
+</section>
+<section id="actionneurs">
+<h2>Actionneurs<a class="headerlink" href="#actionneurs" title="Lien vers cette rubrique"></a></h2>
+<p>Les deux moteurs sont des servomoteurs <strong>Dynamixel AX-12A</strong> de ROBOTIS. Ce ne sont pas
+des moteurs pas à pas : chaque module regroupe un moteur à courant continu, un réducteur,
+un capteur de position et une carte d’asservissement. On lui envoie une position à
+atteindre, et il renvoie sa position mesurée.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Caractéristique (documentation ROBOTIS)</p></th>
+<th class="head"><p>Valeur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>course en mode position</p></td>
+<td><p>0 à 300°, codée sur 1024 positions (0,29° par pas)</p></td>
+</tr>
+<tr class="row-odd"><td><p>réduction</p></td>
+<td><p>254 : 1</p></td>
+</tr>
+<tr class="row-even"><td><p>couple de blocage</p></td>
+<td><p>1,5 N·m (à 12 V, 1,5 A)</p></td>
+</tr>
+<tr class="row-odd"><td><p>vitesse à vide</p></td>
+<td><p>59 tr/min (à 12 V)</p></td>
+</tr>
+<tr class="row-even"><td><p>alimentation</p></td>
+<td><p>9 à 12 V (11,1 V conseillés)</p></td>
+</tr>
+<tr class="row-odd"><td><p>liaison</p></td>
+<td><p>bus série TTL <em>half-duplex</em> : un seul fil de données, moteurs chaînés</p></td>
+</tr>
+<tr class="row-even"><td><p>retours disponibles</p></td>
+<td><p>position, vitesse, charge, température, tension</p></td>
+</tr>
+</tbody>
+</table>
+<p>Sur notre maquette (relevé du 16 décembre 2026), les moteurs répondent aux
+identifiants <strong>1</strong> (<span class="math notranslate nohighlight">\(q_1\)</span>) et <strong>2</strong> (<span class="math notranslate nohighlight">\(q_4\)</span>), à <strong>115 200 bauds</strong>, via
+l’adaptateur USB du Raspberry Pi 5 (<code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB0</span></code>).</p>
+<p>Points d’attention constatés :</p>
+<ul class="simple">
+<li><p><strong>Zone morte.</strong> Sur les 360° d’un tour, 60° ne sont pas couverts par le capteur. Dans
+cette zone, la position lue saute entre 0 et 1023, et elle n’a pas de sens.
+L’orientation des palonniers au montage décide où tombe cette zone par rapport aux
+angles <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span> utiles. La calibration sert à la repérer.</p></li>
+<li><p><strong>Vitesse.</strong> Une consigne de vitesse nulle (registre <em>Moving Speed</em> = 0) signifie
+« vitesse maximale », soit environ 350°/s. Il faut toujours fixer une vitesse
+modérée avant d’envoyer une position.</p></li>
+<li><p><strong>Couple.</strong> ROBOTIS conseille une charge inférieure au cinquième du couple de
+blocage, soit 0,3 N·m. Les bras ne pèsent que quelques dizaines de grammes : la marge
+est grande, mais un moteur qui force contre une butée chauffe.</p></li>
+</ul>
+</section>
+<section id="les-butees-du-bati">
+<h2>Les butées du bâti<a class="headerlink" href="#les-butees-du-bati" title="Lien vers cette rubrique"></a></h2>
+<p>Le bâti porte deux plots, <code class="docutils literal notranslate"><span class="pre">stopper_01</span></code> et <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code>. Ils étaient absents de
+l’URDF et du modèle MuJoCo du cours. Nous les avons ajoutés, en position mesurée sur
+leurs maillages (section <code class="docutils literal notranslate"><span class="pre">stoppers</span></code> de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>) :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 35.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Butée</p></th>
+<th class="head"><p>Centre dans <span class="math notranslate nohighlight">\(R_0\)</span></p></th>
+<th class="head"><p>Position</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stopper_01</span></code></p></td>
+<td><p>(183,0 ; 0,0) mm</p></td>
+<td><p>à 45 mm de <span class="math notranslate nohighlight">\(A_5\)</span>, dans le prolongement de <span class="math notranslate nohighlight">\(A_1A_5\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stopper_02</span></code></p></td>
+<td><p>(115,5 ; 39,0) mm</p></td>
+<td><p>à 45 mm de <span class="math notranslate nohighlight">\(A_5\)</span>, côté intérieur, à 120° de <span class="math notranslate nohighlight">\(\vec x_0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Pour savoir ce qu’elles bloquent, nous avons balayé toutes les configurations
+assemblables, par pas de 0,5°, en cherchant quelles tiges passent sur une butée. Les
+résultats ont été vérifiés dans MuJoCo, où les butées sont déclarées en collision avec
+les tiges du côté droit (test <code class="docutils literal notranslate"><span class="pre">five_bars_mujoco/test/test_butees.py</span></code>) :</p>
+<ul class="simple">
+<li><p><strong>Le bras droit</strong> <code class="docutils literal notranslate"><span class="pre">link4</span></code> touche <code class="docutils literal notranslate"><span class="pre">stopper_01</span></code> pour <span class="math notranslate nohighlight">\(q_4\)</span> entre −5,75° et
+5,75°, et <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code> pour <span class="math notranslate nohighlight">\(q_4\)</span> entre 113,5° et 126,5°. C’est leur rôle
+normal : elles limitent la course de <span class="math notranslate nohighlight">\(q_4\)</span>.</p></li>
+<li><p><strong>L’avant-bras droit</strong> <code class="docutils literal notranslate"><span class="pre">link3</span></code> peut aussi toucher <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code>, mais seulement
+bras presque tendus (<span class="math notranslate nohighlight">\(q_1 &gt; 162°\)</span> et <span class="math notranslate nohighlight">\(q_4 &lt; 13°\)</span>), loin de la zone de
+dessin.</p></li>
+<li><p><strong>Les pièces de gauche</strong> (<code class="docutils literal notranslate"><span class="pre">link1</span></code>, <code class="docutils literal notranslate"><span class="pre">link2</span></code>) ne touchent jamais une butée. Dans
+toute la course permise, le stylo et les centres des pivots en restent à plus de
+34 mm. Aucune butée n’agit donc sur le bras gauche.</p></li>
+</ul>
+<p>Comparaison avec les bornes logicielles de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(q_1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(q_4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bornes logicielles (cours)</p></td>
+<td><p>30° à 170°</p></td>
+<td><p>10° à 150°</p></td>
+</tr>
+<tr class="row-odd"><td><p>course permise par les butées</p></td>
+<td><p>aucune limite (sauf bras tendus)</p></td>
+<td><p>5,75° à 113,5°</p></td>
+</tr>
+</tbody>
+</table>
+<p>La borne basse de <span class="math notranslate nohighlight">\(q_4\)</span> (10°) est atteinte avant la butée : <code class="docutils literal notranslate"><span class="pre">stopper_01</span></code> n’est
+qu’une sécurité. En revanche, <strong>la borne haute de 150° est physiquement inatteignable</strong> :
+le bras s’arrête contre <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code> vers 114°. La simulation le confirme. Commandé à
+140°, le bras reste à 114,0° :</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/butee_mujoco.png"><img alt="Bras droit arrêté par la butée dans MuJoCo" src="../_images/butee_mujoco.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Consigne <span class="math notranslate nohighlight">\(q_1 = 90°\)</span>, <span class="math notranslate nohighlight">\(q_4 = 140°\)</span> : la tige du bras droit (en bleu) est
+plaquée contre <code class="docutils literal notranslate"><span class="pre">stopper_02</span></code> (en orange).</span><a class="headerlink" href="#id4" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/butee_curseurs.png"><img alt="Consigne et mesure dans la fenêtre des curseurs" src="../_images/butee_curseurs.png" style="width: 45%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">La consigne de <span class="math notranslate nohighlight">\(q_4\)</span> vaut 140,3°, mais la mesure reste à 114,01°.</span><a class="headerlink" href="#id5" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>Nous n’avons pas modifié la borne de 150°, qui vient du cours. Nous proposons de la
+ramener vers 110°, pour qu’une consigne ne pousse jamais le bras contre la butée.</p>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Pages du cours <a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s03_urdf.html"><span class="doc">Génération de la description URDF du système 5 barres</span></a>
+(pièces de la CAO, butées) et le fichier <code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code>.</p></li>
+<li><p>Documentation ROBOTIS de l’AX-12A : <a class="reference external" href="https://emanual.robotis.com/docs/en/dxl/ax/ax-12a/">https://emanual.robotis.com/docs/en/dxl/ax/ax-12a/</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="doc_index.html" class="btn btn-neutral float-left" title="Projet Stéphane Hakim Ilkan" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="doc_urdf.html" class="btn btn-neutral float-right" title="URDF et affichage dans RViz" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
