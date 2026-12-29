@@ -161,11 +161,15 @@ Vérifier qu'un test peut échouer
 --------------------------------
 
 Un test qui ne peut pas échouer ne prouve rien. On casse donc volontairement le code :
-dans ``forward_kinematics``, on renvoie ``A3`` au lieu de la position du stylo (oubli du
-décalage). Le test ``test_pen_offset_is_taken_into_account`` échoue alors, avec un écart
-de l'ordre de 26 mm pour une tolérance de 0,1 mm, et ``test_home_configuration`` aussi.
+dans ``kinematics.py``, on renvoie ``A3`` au lieu de la position du stylo (oubli du
+décalage). La plupart des tests échoue alors, dont par exemple ``test_pen_offset_is_taken_into_account`` avec un écart
+de l'ordre de 26 mm pour une tolérance de 0,1 mm.
 
-*À compléter avec le message d'erreur réel obtenu lors de la démonstration.*
+.. figure:: erreur.png
+   :width: 70%
+   :align: center
+   :alt: Message d'erreur obtenu en cassant le code
+
 
 Intégration continue
 --------------------------------

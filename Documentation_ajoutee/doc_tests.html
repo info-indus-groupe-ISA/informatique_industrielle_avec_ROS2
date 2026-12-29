@@ -296,10 +296,13 @@ projet comme le fait l’intégration continue :</p>
 <section id="verifier-qu-un-test-peut-echouer">
 <h2>Vérifier qu’un test peut échouer<a class="headerlink" href="#verifier-qu-un-test-peut-echouer" title="Lien vers cette rubrique"></a></h2>
 <p>Un test qui ne peut pas échouer ne prouve rien. On casse donc volontairement le code :
-dans <code class="docutils literal notranslate"><span class="pre">forward_kinematics</span></code>, on renvoie <code class="docutils literal notranslate"><span class="pre">A3</span></code> au lieu de la position du stylo (oubli du
-décalage). Le test <code class="docutils literal notranslate"><span class="pre">test_pen_offset_is_taken_into_account</span></code> échoue alors, avec un écart
-de l’ordre de 26 mm pour une tolérance de 0,1 mm, et <code class="docutils literal notranslate"><span class="pre">test_home_configuration</span></code> aussi.</p>
-<p><em>À compléter avec le message d’erreur réel obtenu lors de la démonstration.</em></p>
+dans <code class="docutils literal notranslate"><span class="pre">kinematics.py</span></code>, on renvoie <code class="docutils literal notranslate"><span class="pre">A3</span></code> au lieu de la position du stylo (oubli du
+décalage). La plupart des tests échoue alors, dont par exemple <code class="docutils literal notranslate"><span class="pre">test_pen_offset_is_taken_into_account</span></code> avec un écart
+de l’ordre de 26 mm pour une tolérance de 0,1 mm.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/erreur.png"><img alt="Message d'erreur obtenu en cassant le code" src="../_images/erreur.png" style="width: 70%;" />
+</a>
+</figure>
 </section>
 <section id="integration-continue">
 <h2>Intégration continue<a class="headerlink" href="#integration-continue" title="Lien vers cette rubrique"></a></h2>
