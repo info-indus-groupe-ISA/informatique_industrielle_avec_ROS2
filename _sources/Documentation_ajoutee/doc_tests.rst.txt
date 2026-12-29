@@ -70,7 +70,10 @@ Tests du modèle géométrique
 
 Fichier ``test/test_kinematics.py``. Les configurations testées sont une grille de 16
 couples :math:`(q_1, q_4)` avec :math:`q_1\in\{90, 110, 130, 150\}^\circ` et
-:math:`q_4\in\{20, 40, 60, 80\}^\circ`, loin des singularités.
+:math:`q_4\in\{20, 40, 60, 80\}^\circ`, loin des singularités. 
+Les configurations inverses testées sont une grille de 12
+couples :math:`(x, y)` avec :math:`x\in\{0.02, 0.04, 0.06, 0.08\}m` et
+:math:`y\in\{0.13, 0.15, 0.17\}m`.
 
 .. list-table::
    :header-rows: 1
@@ -147,7 +150,7 @@ Docker du projet. Docker Desktop doit être lancé.
    cd mujoco/five_bars_ws
    docker/start.sh bash -c "cd /ws && export PYTHONPATH=/ws/src/five_bars_mujoco:/ws/src/five_bars_kinematics:\$PYTHONPATH && python3 -m unittest discover -s src/five_bars_kinematics/test -p 'test_*.py' -v"
 
-Le résultat attendu est ``Ran 16 tests ... OK``. Pour lancer l'ensemble des tests du
+Le résultat attendu est ``Ran 15 tests ... OK``. Pour lancer l'ensemble des tests du
 projet comme le fait l'intégration continue :
 
 .. code-block:: bash
