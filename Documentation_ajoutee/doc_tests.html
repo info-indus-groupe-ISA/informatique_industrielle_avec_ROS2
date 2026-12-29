@@ -1,0 +1,344 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tests &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Modèle géométrique" href="doc_modele.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="doc_index.html">Projet Stéphane Hakim Ilkan</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="doc_modele.html">Modèle géométrique</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#principe-une-simulation-comme-reference">Principe : une simulation comme référence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tolerances">Tolérances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests-du-modele-geometrique">Tests du modèle géométrique</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests-du-code-de-dessin">Tests du code de dessin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lancer-les-tests">Lancer les tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verifier-qu-un-test-peut-echouer">Vérifier qu’un test peut échouer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#integration-continue">Intégration continue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limites">Limites</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+      <li class="breadcrumb-item active">Tests</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Documentation_ajoutee/doc_tests.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tests">
+<h1>Tests<a class="headerlink" href="#tests" title="Lien vers cette rubrique"></a></h1>
+<p>Cette page décrit comment le code du paquet <code class="docutils literal notranslate"><span class="pre">five_bars_kinematics</span></code> est vérifié :
+le principe, les tolérances, chaque test, et comment les lancer.</p>
+<section id="principe-une-simulation-comme-reference">
+<h2>Principe : une simulation comme référence<a class="headerlink" href="#principe-une-simulation-comme-reference" title="Lien vers cette rubrique"></a></h2>
+<p>Pour savoir si un modèle géométrique est juste, il faut une valeur attendue obtenue
+<strong>sans utiliser le code testé</strong>. Ici, la référence (l”« oracle ») est une simulation
+MuJoCo sans affichage : on impose <span class="math notranslate nohighlight">\((q_1, q_4)\)</span> à deux servos simulés, on attend
+l’équilibre, puis on lit la position de la pointe du stylo.</p>
+<p>Les deux calculs sont indépendants :</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Code testé</p></th>
+<th class="head"><p>Simulation (référence)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Formules analytiques (intersection de cercles)</p></td>
+<td><p>Résolution numérique de la contrainte de fermeture</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calcule la position directement</p></td>
+<td><p>Laisse le mécanisme atteindre son équilibre</p></td>
+</tr>
+<tr class="row-even"><td><p>Géométrie : objet <code class="docutils literal notranslate"><span class="pre">Geometry</span></code></p></td>
+<td><p>Géométrie : fichier MJCF</p></td>
+</tr>
+</tbody>
+</table>
+<p>Une erreur de signe, de convention d’angle ou d’oubli du décalage du stylo n’a aucune
+raison de se produire à l’identique des deux côtés.</p>
+<p>Avant de juger le code, on vérifie la référence elle-même (classe
+<code class="docutils literal notranslate"><span class="pre">TestSimulationHarness</span></code>) : la position du stylo à l’assemblage correspond à la mesure
+faite sur la CAO, et la simulation suit bien les consignes. Si ces tests échouent,
+le problème vient de l’environnement et non du modèle.</p>
+<p>Un test automatique n’a pas besoin du robot réel : celui-ci est lent, non reproductible
+et risque d’être endommagé par une consigne aberrante sur ce mécanisme à chaîne fermée.
+Les tests sur le robot réel sont des tests de validation, faits à la main.</p>
+</section>
+<section id="tolerances">
+<h2>Tolérances<a class="headerlink" href="#tolerances" title="Lien vers cette rubrique"></a></h2>
+<p>Les valeurs sont définies en tête du fichier de test et justifiées :</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constante</p></th>
+<th class="head"><p>Valeur</p></th>
+<th class="head"><p>Ce qu’elle doit absorber</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POS_TOL</span></code></p></td>
+<td><p>0,1 mm (<span class="math notranslate nohighlight">\(10^{-4}\)</span> m)</p></td>
+<td><p>résidu numérique entre le modèle et la simulation, qui calculent la même position</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANGLE_TOL</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-3}\)</span> rad</p></td>
+<td><p>erreurs de position propagées dans le MGI</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">REACH_TOL</span></code></p></td>
+<td><p>0,5 mm (<span class="math notranslate nohighlight">\(5\times10^{-4}\)</span> m)</p></td>
+<td><p>erreur statique de l’asservissement des servos simulés</p></td>
+</tr>
+<tr class="row-odd"><td><p>identité MGI∘MGD</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-9}\)</span> rad</p></td>
+<td><p>deux calculs analytiques enchaînés, seul l’arrondi est admissible</p></td>
+</tr>
+</tbody>
+</table>
+<p>Une tolérance trop large ne détecte plus les vraies erreurs. Une tolérance trop serrée
+rend le test instable. Chaque valeur correspond donc à une exigence précise.</p>
+</section>
+<section id="tests-du-modele-geometrique">
+<h2>Tests du modèle géométrique<a class="headerlink" href="#tests-du-modele-geometrique" title="Lien vers cette rubrique"></a></h2>
+<p>Fichier <code class="docutils literal notranslate"><span class="pre">test/test_kinematics.py</span></code>. Les configurations testées sont une grille de 16
+couples <span class="math notranslate nohighlight">\((q_1, q_4)\)</span> avec <span class="math notranslate nohighlight">\(q_1\in\{90, 110, 130, 150\}^\circ\)</span> et
+<span class="math notranslate nohighlight">\(q_4\in\{20, 40, 60, 80\}^\circ\)</span>, loin des singularités.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 50.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Ce qu’il vérifie</p></th>
+<th class="head"><p>Tolérance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_home_configuration</span></code></p></td>
+<td><p>le MGD retrouve la position du stylo à la configuration d’assemblage</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">POS_TOL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_matches_mujoco_simulation</span></code> (MGD)</p></td>
+<td><p>le MGD concorde avec la simulation sur les 16 configurations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">POS_TOL</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_pen_offset_is_taken_into_account</span></code></p></td>
+<td><p>le stylo est à 26,4 mm de <span class="math notranslate nohighlight">\(A_3\)</span> : un modèle qui oublie le décalage échoue</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">POS_TOL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_unassemblable_configuration_returns_none</span></code></p></td>
+<td><p>une configuration valide donne un résultat, des bras croisés donnent <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>sans objet</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_matches_mujoco_simulation</span></code> (MGI)</p></td>
+<td><p>le MGI retrouve les angles imposés à la simulation, sur les 16 configurations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANGLE_TOL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_reaches_targets_in_simulation</span></code></p></td>
+<td><p>le MGI appliqué aux servos simulés amène le stylo sur 12 cibles de la zone de dessin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">REACH_TOL</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_inverse_of_forward_is_identity</span></code></p></td>
+<td><p>MGI(MGD(q)) = q, sans simulation</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-9}\)</span> rad</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_unreachable_point_returns_none</span></code></p></td>
+<td><p>un point valide est atteignable, un point trop loin ou sur l’axe moteur donne <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>sans objet</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les cas d’erreur commencent par un cas valide : sans cela, une fonction qui renverrait
+toujours <code class="docutils literal notranslate"><span class="pre">None</span></code> passerait le test.</p>
+<p>L’identité MGI∘MGD ne suffit pas seule : deux fonctions fausses mais réciproques la
+passeraient. Elle est donc combinée avec la comparaison à la simulation.</p>
+</section>
+<section id="tests-du-code-de-dessin">
+<h2>Tests du code de dessin<a class="headerlink" href="#tests-du-code-de-dessin" title="Lien vers cette rubrique"></a></h2>
+<p>Fichier <code class="docutils literal notranslate"><span class="pre">test/test_drawing.py</span></code>. Le module <code class="docutils literal notranslate"><span class="pre">drawing.py</span></code> découpe une forme (segment,
+cercle, carré) en points, puis fait passer chaque point dans le MGI pour obtenir une
+suite d’angles <span class="math notranslate nohighlight">\((q_1, q_4)\)</span>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Ce qu’il vérifie</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_cercle_est_ferme</span></code></p></td>
+<td><p>le dernier point du cercle est égal au premier</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_points_du_cercle_a_bon_rayon</span></code></p></td>
+<td><p>chaque point est à la distance voulue du centre</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_trajectoire_reproduit_le_dessin</span></code></p></td>
+<td><p>MGI puis MGD retombe sur les points demandés, à 0,1 mm près</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_carre_dans_la_zone_de_dessin</span></code></p></td>
+<td><p>un carré dans la zone de dessin est entièrement atteignable</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_forme_hors_zone_renvoie_none</span></code></p></td>
+<td><p>une forme dans la zone passe, une forme trop loin donne <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_segment_extremites_et_nombre_de_points</span></code></p></td>
+<td><p>le segment a le bon nombre de points et les bonnes extrémités</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lancer-les-tests">
+<h2>Lancer les tests<a class="headerlink" href="#lancer-les-tests" title="Lien vers cette rubrique"></a></h2>
+<p>Les tests ont besoin de ROS 2, de MuJoCo et de numpy, installés dans le conteneur
+Docker du projet. Docker Desktop doit être lancé.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>mujoco/five_bars_ws
+docker/start.sh<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cd /ws &amp;&amp; export PYTHONPATH=/ws/src/five_bars_mujoco:/ws/src/five_bars_kinematics:\$PYTHONPATH &amp;&amp; python3 -m unittest discover -s src/five_bars_kinematics/test -p 'test_*.py' -v"</span>
+</pre></div>
+</div>
+<p>Le résultat attendu est <code class="docutils literal notranslate"><span class="pre">Ran</span> <span class="pre">16</span> <span class="pre">tests</span> <span class="pre">...</span> <span class="pre">OK</span></code>. Pour lancer l’ensemble des tests du
+projet comme le fait l’intégration continue :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+</section>
+<section id="verifier-qu-un-test-peut-echouer">
+<h2>Vérifier qu’un test peut échouer<a class="headerlink" href="#verifier-qu-un-test-peut-echouer" title="Lien vers cette rubrique"></a></h2>
+<p>Un test qui ne peut pas échouer ne prouve rien. On casse donc volontairement le code :
+dans <code class="docutils literal notranslate"><span class="pre">forward_kinematics</span></code>, on renvoie <code class="docutils literal notranslate"><span class="pre">A3</span></code> au lieu de la position du stylo (oubli du
+décalage). Le test <code class="docutils literal notranslate"><span class="pre">test_pen_offset_is_taken_into_account</span></code> échoue alors, avec un écart
+de l’ordre de 26 mm pour une tolérance de 0,1 mm, et <code class="docutils literal notranslate"><span class="pre">test_home_configuration</span></code> aussi.</p>
+<p><em>À compléter avec le message d’erreur réel obtenu lors de la démonstration.</em></p>
+</section>
+<section id="integration-continue">
+<h2>Intégration continue<a class="headerlink" href="#integration-continue" title="Lien vers cette rubrique"></a></h2>
+<p>Le dépôt contient des workflows GitHub Actions. Le workflow <code class="docutils literal notranslate"><span class="pre">Documentation</span></code> construit
+cette documentation avec Sphinx et la publie sur GitHub Pages à chaque publication sur
+la branche <code class="docutils literal notranslate"><span class="pre">rolling</span></code>. Le workflow de test lance <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">test</span></code> dans un conteneur
+Docker : les tests sont donc exécutés dans un environnement propre, identique à celui
+de développement.</p>
+</section>
+<section id="limites">
+<h2>Limites<a class="headerlink" href="#limites" title="Lien vers cette rubrique"></a></h2>
+<p>Des tests verts signifient que le modèle géométrique est cohérent avec la simulation.
+Ils ne garantissent pas que le robot réel dessine correctement : jeux mécaniques,
+écarts de fabrication, comportement des servos et unités du pilote restent à valider
+sur la maquette.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="doc_modele.html" class="btn btn-neutral float-left" title="Modèle géométrique" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

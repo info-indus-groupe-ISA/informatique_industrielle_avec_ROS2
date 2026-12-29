@@ -1,0 +1,12 @@
+***************************
+Projet Stéphane Hakim Ilkan
+***************************
+
+Cette partie documente le travail du groupe sur le pantographe : modèle géométrique,
+tests, dessin.
+
+.. toctree::
+   :maxdepth: 2
+
+   doc_modele
+   doc_tests

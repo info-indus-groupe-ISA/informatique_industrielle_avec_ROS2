@@ -1,0 +1,225 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modèle géométrique &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Tests" href="doc_tests.html" />
+    <link rel="prev" title="Projet Stéphane Hakim Ilkan" href="doc_index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="doc_index.html">Projet Stéphane Hakim Ilkan</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Modèle géométrique</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fermeture-de-boucle">Fermeture de boucle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-direct-mgd">Modèle géométrique direct (MGD)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#position-du-stylo">Position du stylo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choix-de-la-configuration">Choix de la configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#modele-geometrique-inverse-mgi">Modèle géométrique inverse (MGI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#implementation">Implémentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="doc_tests.html">Tests</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+      <li class="breadcrumb-item active">Modèle géométrique</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Documentation_ajoutee/doc_modele.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="modele-geometrique">
+<h1>Modèle géométrique<a class="headerlink" href="#modele-geometrique" title="Lien vers cette rubrique"></a></h1>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/schema.png"><img alt="Schéma cinématique du pantographe" src="../_images/schema.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">Schéma cinématique du système 5 barres : <span class="math notranslate nohighlight">\(A_1\)</span> et <span class="math notranslate nohighlight">\(A_5\)</span> sont actifs,
+les autres articulations sont passives.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+<div class="legend">
+</div>
+</figcaption>
+</figure>
+<p>Notations : <span class="math notranslate nohighlight">\(A_1=(0,0)\)</span>, <span class="math notranslate nohighlight">\(A_5=(l_0,0)\)</span>, angles mesurés depuis <span class="math notranslate nohighlight">\(\vec{x}_0\)</span>.</p>
+<section id="fermeture-de-boucle">
+<h2>Fermeture de boucle<a class="headerlink" href="#fermeture-de-boucle" title="Lien vers cette rubrique"></a></h2>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{cases}
+l_1\cos q_1 + l_2\cos q_2 + l_3\cos q_3 - l_4\cos q_4 - l_0 = 0 \qquad (1)\\
+l_1\sin q_1 + l_2\sin q_2 + l_3\sin q_3 - l_4\sin q_4 = 0 \qquad (2)
+\end{cases}\end{split}\]</div>
+</section>
+<section id="modele-geometrique-direct-mgd">
+<h2>Modèle géométrique direct (MGD)<a class="headerlink" href="#modele-geometrique-direct-mgd" title="Lien vers cette rubrique"></a></h2>
+<p>Connaissant <span class="math notranslate nohighlight">\((q_1,q_4)\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[A_2 = (l_1\cos q_1, l_1\sin q_1),\qquad
+A_4 = (l_0 + l_4\cos q_4, l_4\sin q_4)\]</div>
+<p><span class="math notranslate nohighlight">\(A_3\)</span> est à l’intersection des cercles de centres <span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_4\)</span>
+et de rayons <span class="math notranslate nohighlight">\(l_2\)</span>, <span class="math notranslate nohighlight">\(l_3\)</span>. Avec <span class="math notranslate nohighlight">\(d=\|A_4-A_2\|\)</span>,
+<span class="math notranslate nohighlight">\(\vec u=(A_4-A_2)/d\)</span> et <span class="math notranslate nohighlight">\(\vec n\)</span> le vecteur <span class="math notranslate nohighlight">\(\vec u\)</span> tourné de 90° :</p>
+<div class="math notranslate nohighlight">
+\[a=\frac{l_2^2-l_3^2+d^2}{2d},\qquad h=\sqrt{l_2^2-a^2},\qquad
+A_3 = A_2 + a\,\vec u + h\,\vec n\]</div>
+<p>La solution existe si <span class="math notranslate nohighlight">\(|l_2-l_3|\le d\le l_2+l_3\)</span>.</p>
+</section>
+<section id="position-du-stylo">
+<h2>Position du stylo<a class="headerlink" href="#position-du-stylo" title="Lien vers cette rubrique"></a></h2>
+<p>Le stylo n’est pas en <span class="math notranslate nohighlight">\(A_3\)</span> : il est porté par la barre <span class="math notranslate nohighlight">\(l_2\)</span>, décalé de
+<span class="math notranslate nohighlight">\((p_x, p_y)=(-0{,}016\ \text{m},\ 0{,}021\ \text{m})\)</span> dans le repère de cette barre
+(x le long de <span class="math notranslate nohighlight">\(A_2\to A_3\)</span>, y à gauche). Avec <span class="math notranslate nohighlight">\(\vec u=(A_3-A_2)/l_2\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[P = A_3 + p_x\,\vec u + p_y\,\vec u^{\perp}\]</div>
+</section>
+<section id="choix-de-la-configuration">
+<h2>Choix de la configuration<a class="headerlink" href="#choix-de-la-configuration" title="Lien vers cette rubrique"></a></h2>
+<p>Chaque intersection de cercles a deux solutions. Le code retient celle du schéma
+(coudes vers l’extérieur) : côté <code class="docutils literal notranslate"><span class="pre">+1</span></code> pour <span class="math notranslate nohighlight">\(A_3\)</span> (MGD) et <span class="math notranslate nohighlight">\(A_2\)</span> (MGI),
+côté <code class="docutils literal notranslate"><span class="pre">-1</span></code> pour <span class="math notranslate nohighlight">\(A_4\)</span>.</p>
+</section>
+<section id="modele-geometrique-inverse-mgi">
+<h2>Modèle géométrique inverse (MGI)<a class="headerlink" href="#modele-geometrique-inverse-mgi" title="Lien vers cette rubrique"></a></h2>
+<p>On connaît la position du stylo <span class="math notranslate nohighlight">\(P=(x,y)\)</span>. Le stylo est solidaire de la barre
+<span class="math notranslate nohighlight">\(l_2\)</span> : dans le repère de cette barre (origine <span class="math notranslate nohighlight">\(A_2\)</span>, axe x vers <span class="math notranslate nohighlight">\(A_3\)</span>),
+il est en <span class="math notranslate nohighlight">\((l_2+p_x,\ p_y)\)</span>. Sa distance à <span class="math notranslate nohighlight">\(A_2\)</span> est donc constante :</p>
+<div class="math notranslate nohighlight">
+\[r=\sqrt{(l_2+p_x)^2+p_y^2},\qquad \varphi=\operatorname{atan2}(p_y,\ l_2+p_x)\]</div>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(A_2\)</span> est l’intersection du cercle <span class="math notranslate nohighlight">\((A_1, l_1)\)</span> et du cercle <span class="math notranslate nohighlight">\((P, r)\)</span>.</p></li>
+<li><p>L’angle de la barre est <span class="math notranslate nohighlight">\(q_2=\operatorname{atan2}(y-y_{A_2},\ x-x_{A_2})-\varphi\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A_3 = A_2 + l_2\,(\cos q_2,\ \sin q_2)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A_4\)</span> est l’intersection du cercle <span class="math notranslate nohighlight">\((A_5, l_4)\)</span> et du cercle <span class="math notranslate nohighlight">\((A_3, l_3)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(q_1=\operatorname{atan2}(y_{A_2}, x_{A_2})\)</span> et
+<span class="math notranslate nohighlight">\(q_4=\operatorname{atan2}(y_{A_4}, x_{A_4}-l_0)\)</span>.</p></li>
+</ol>
+<p>Si l’une des deux intersections n’existe pas, le point n’est pas atteignable.</p>
+</section>
+<section id="implementation">
+<h2>Implémentation<a class="headerlink" href="#implementation" title="Lien vers cette rubrique"></a></h2>
+<p>Dans l’objectif de créer le code kinematics.py, on écrit dans un premier temps une
+fonction _intersection_cercles qui permet de détecter s’il y a une intersection et
+de renvoyer les coordonnées des points concernés si c’est le cas.
+—
+En se fondant sur cette fonction, on remplit la fonction forward_kinematics de la
+manière suivante : on détermine la position des poins A2 et A4 à l’aide des équations
+(1) et (2) du MGD, puis on étudie l’intersection des cercles de centres A2 et A4 et
+de rayons les longueurs des bras. On détermine ainsi les coordonnées de A3, puis on
+ajoute l’offset lié à la position du stylo en se fondant sur la CAO fournie. On
+obtient ainsi les coordonnées modélisées du stylo en fonction de q1 et q4.
+—
+De la même manière, pour la fonction inverse_kinematics, on part des coordonnées
+finales et on remonte par intersection des cercles de centres A1 et stylo d’un côté,
+A3 et A4 de l’autre. Les données q1 et q4 sont alors obtenues en utilisant atan2.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="doc_index.html" class="btn btn-neutral float-left" title="Projet Stéphane Hakim Ilkan" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="doc_tests.html" class="btn btn-neutral float-right" title="Tests" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

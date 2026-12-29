@@ -1,0 +1,198 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Développement informatique avec ROS2 &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Premier projet &amp; doc" href="../c01_create_and_publish_doc/p01s00_index.html" />
+    <link rel="prev" title="Introduction" href="p00s00_index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="p00s00_index.html">Introduction</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Développement informatique avec ROS2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#qu-est-ce-qu-un-logiciel-de-qualite">Qu’est-ce qu’un logiciel de qualité ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deroule-du-cours">Déroulé du cours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#performances">Performances</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Documentation_ajoutee/doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p00s00_index.html">Introduction</a></li>
+      <li class="breadcrumb-item active">Développement informatique avec ROS2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c00_introduction/p00s01_intro.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="developpement-informatique-avec-ros2">
+<h1>Développement informatique avec ROS2<a class="headerlink" href="#developpement-informatique-avec-ros2" title="Lien vers cette rubrique"></a></h1>
+<div class="line-block">
+<div class="line">Ce cours est une introduction pratique aux bonnes pratiques de développement informatique en prenant comme cas d’étude le développement de logiciels pour des applications robotiques avec ROS2. ROS2 crée un environnement de développement logiciel générique pour la robotique.</div>
+<div class="line">La robotique étant un très très vaste domaine rassemblant des domaines variés: mécanique, électronique, informatique, intelligence artificielle, contrôle, vision, etc, la quantité de logiciels disponibles à travers ROS2 est très importante. Elle donne la possibilité de développer des applications robotiques complexes en combinant des logiciels existants.</div>
+<div class="line">Pour ce cours cela permet d’étudier un système avancé de développement logiciel permettant d’intégrer des logiciels de différentes natures tout en conservant une cohérence d’ensemble et une qualité de développement la plus grande possible.</div>
+<div class="line">Ce sont des qualités essentielles pour un projet informatique moderne et sont très recherchées dans l’informatique et l’industrie de la robotique.</div>
+</div>
+<p><a class="reference external" href="https://docs.ros.org/">ROS2</a> (Robot Operating System version 2) est conçu pour être utilisé dans des applications industrielles et commerciales, et fournit des outils et des bibliothèques très avancés pour le développement de logiciels pour les robots. Il est basé sur des standards industriels et est conçu pour être utilisé dans des environnements de production.</p>
+<p>C’est donc un cas d’étude particulièrement intéressant pour l’apprentissage des bonnes pratiques de développement logiciel.</p>
+</section>
+<section id="qu-est-ce-qu-un-logiciel-de-qualite">
+<h1>Qu’est-ce qu’un logiciel de qualité ?<a class="headerlink" href="#qu-est-ce-qu-un-logiciel-de-qualite" title="Lien vers cette rubrique"></a></h1>
+<div class="line-block">
+<div class="line">Un logiciel de qualité est un logiciel qui fait ce qu’on lui demande de faire sans erreur ni faille de sécurité, qui est facile à utiliser et qui est facile à maintenir et à faire évoluer.</div>
+<div class="line">Pour ce faire il comporte souvent des bibliothèques permettant un développement modulaire ainsi que la possibilité d’utiliser les fonctionnalités développées pour le logiciel dans d’autres logiciels.</div>
+<div class="line">Pour garantir la fiabilité du logiciel, il est important de concevoir <strong>des tests</strong> dès la conception du logiciel et d”<strong>exécuter les tests</strong> régulièrement pour garantir que le logiciel fonctionne correctement.</div>
+<div class="line">Enfin un logiciel de qualité a un système de <strong>reporting des erreurs et des bugs</strong> qui permet que lorsque des erreurs en production surviennent, celles-ci soient automatiquement loguées et transmises aux développeurs chargés de la maintenance pour qu’ils puissent les corriger rapidement.</div>
+<div class="line">Enfin un logiciel de qualité peut se <strong>mettre à jour automatiquement</strong> pour corriger les erreurs et les bugs et pour ajouter de nouvelles fonctionnalités.</div>
+</div>
+<div class="line-block">
+<div class="line">Pour un industriel, développer un logiciel coûte de l’argent: le salaire des développeurs. Un point très important pour un industriel est de contrôler le coût de développement de son logiciel.</div>
+<div class="line">Pour cela il est important de faciliter au maximum le développement, la maintenance et l’évolution du logiciel.</div>
+<div class="line">Un point essentiel pour cela est la <strong>qualité de la documentation</strong> du logiciel.</div>
+</div>
+<dl class="simple">
+<dt>En résumé, un logiciel de qualité est un logiciel qui:</dt><dd><ul class="simple">
+<li><p>Fait ce qu’on lui demande de faire sans erreur ni faille de sécurité</p></li>
+<li><p>Est facile à utiliser</p></li>
+<li><p>Est facile à maintenir et à faire évoluer</p></li>
+<li><p>Est bien documenté</p></li>
+<li><p>Est testé régulièrement</p></li>
+<li><p>A un système de reporting des erreurs et des bugs</p></li>
+<li><p>Peut se mettre à jour automatiquement</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="deroule-du-cours">
+<h1>Déroulé du cours<a class="headerlink" href="#deroule-du-cours" title="Lien vers cette rubrique"></a></h1>
+<dl class="simple">
+<dt>Ce cours vous propose de découvrir l’aventure de la création d’un logiciel pour la robotique depuis sa conception jusqu’à sa mise en production.</dt><dd><ol class="arabic simple">
+<li><p>Nous allons nous focaliser d’abord sur la documentation et le système de suivi de version du logiciel.</p></li>
+<li><p>Ensuite nous allons étudier comment créer un système de tests automatisés pour C++ et Python.</p></li>
+<li><p>Nous verrons comment utiliser les outils de debugging gdb et valgrind pour identifier, localiser et prévenir les erreurs.</p></li>
+<li><p>Nous présenterons le reporting d’erreur et les systèmes de mise-à-jour automatiques.</p></li>
+</ol>
+</dd>
+</dl>
+<div class="line-block">
+<div class="line">Tout au long de ce cours nous utiliserons le système ROS2 et des packages particulier de ROS2 pour illustrer les concepts abordés.</div>
+<div class="line">Pour ce cours vous développerez un logiciel de contrôle d’un robot déployé sur un Raspberry Pi.</div>
+</div>
+</section>
+<section id="performances">
+<h1>Performances<a class="headerlink" href="#performances" title="Lien vers cette rubrique"></a></h1>
+<div class="line-block">
+<div class="line">Vous avez peut-être noté que nous n’aborderons pas la performance et l’optimisation du code dans ce cours.</div>
+<div class="line">En effet, contrairement à ce que beaucoup de développeurs débutants pensent, la performance au sens de la rapidité d’exécution du code n’est pas un critère de qualité d’un logiciel dans la mesure où le code est suffisamment rapide pour répondre aux besoins de l’utilisateur.</div>
+<div class="line">Cela paraît paradoxal, mais si le logiciel va assez vite pour que sa vitesse d’exécution ne soit pas un problème pour l’utilisateur, alors il n’est pas nécessaire d’optimiser le code.</div>
+<div class="line">Plus important, il ne faut absolument pas optimiser le code avant d’avoir des tests automatisés qui garantissent que le code fonctionne correctement.</div>
+<div class="line">Ceux-ci pourront, en effet, être utilisés par la suite pour vérifier que les optimisations n’ont pas introduit de bugs dans le code.</div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p00s00_index.html" class="btn btn-neutral float-left" title="Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../c01_create_and_publish_doc/p01s00_index.html" class="btn btn-neutral float-right" title="Premier projet &amp; doc" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

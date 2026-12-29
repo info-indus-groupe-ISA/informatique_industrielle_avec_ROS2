@@ -1,0 +1,737 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lancer les tests de ROS2 et les analyser &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Écrire des tests C++ avec Google Test" href="p03s02_write_tests_with_gtest.html" />
+    <link rel="prev" title="Tester le code" href="p03s00_index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="p03s00_index.html">Tester le code</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Lancer les tests de ROS2 et les analyser</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#lancer-les-tests-sur-tous-les-paquets-du-repertoire-de-travail">Lancer les tests sur tous les paquets du répertoire de travail</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#exemple-d-execution-sans-erreur">Exemple d’exécution sans erreur</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#exemple-d-execution-avec-erreurs">Exemple d’exécution avec erreurs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#lancer-les-tests-pour-un-paquet-specifique">Lancer les tests pour un paquet spécifique</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analyser-les-resultats-des-tests">Analyser les résultats des tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p03s02_write_tests_with_gtest.html">Écrire des tests C++ avec Google Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s03_write_tests_for_python.html">Écrire des tests pour du code Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s04_use_simulation_to_write_tests.html">Utiliser la simulation pour écrire des tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s05_create_CI_for_automatically_runing_your_tests.html">Exécuter les tests automatiquement : l’intégration continue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p03s06_cheatsheet_five_bars.html">Aide-mémoire : les commandes du 5 barres</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Documentation_ajoutee/doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p03s00_index.html">Tester le code</a></li>
+      <li class="breadcrumb-item active">Lancer les tests de ROS2 et les analyser</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c03_test_your_code/p03s01_run_ros2_tests.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lancer-les-tests-de-ros2-et-les-analyser">
+<h1>Lancer les tests de ROS2 et les analyser<a class="headerlink" href="#lancer-les-tests-de-ros2-et-les-analyser" title="Lien vers cette rubrique"></a></h1>
+<p>Avec les commandes bash enregistrées dans :<a class="reference internal" href="../c02_first_ros2_project_pimped/p02s01_pimped_pubsub.html"><span class="doc">votre fichier .bashrc</span></a> , vous pouvez lancer les tests de ROS2 avec les commandes décrites ci-dessous.
+N’oubliez pas que pour que cela fonctionne, il faut avoir initialisé l’environnement ros2 et que toutes les paquets aient été compilés avec succès.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2_humble
+ros2_build
+</pre></div>
+</div>
+<section id="lancer-les-tests-sur-tous-les-paquets-du-repertoire-de-travail">
+<h2>Lancer les tests sur tous les paquets du répertoire de travail<a class="headerlink" href="#lancer-les-tests-sur-tous-les-paquets-du-repertoire-de-travail" title="Lien vers cette rubrique"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2_test
+</pre></div>
+</div>
+<section id="exemple-d-execution-sans-erreur">
+<h3>Exemple d’exécution sans erreur<a class="headerlink" href="#exemple-d-execution-sans-erreur" title="Lien vers cette rubrique"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[1] 140979
+Starting &gt;&gt;&gt; scara_description
+Starting &gt;&gt;&gt; scara_bringup
+Starting &gt;&gt;&gt; scara_joint_velocity_controller
+Starting &gt;&gt;&gt; scara_nodes
+Finished &lt;&lt;&lt; scara_joint_velocity_controller [0.03s]
+Finished &lt;&lt;&lt; scara_description [0.60s]                                                                  
+Starting &gt;&gt;&gt; scara_hardware
+Finished &lt;&lt;&lt; scara_hardware [0.01s]                                                                  
+Finished &lt;&lt;&lt; scara_nodes [0.96s]                                             
+Finished &lt;&lt;&lt; scara_bringup [1.17s]          
+
+Summary: 5 packages finished [1.38s]
+[1]+  Done                    source install/setup.bash
+</pre></div>
+</div>
+</section>
+<section id="exemple-d-execution-avec-erreurs">
+<h3>Exemple d’exécution avec erreurs<a class="headerlink" href="#exemple-d-execution-avec-erreurs" title="Lien vers cette rubrique"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>[1] 129806
+<span class="linenos"> 2</span>Starting &gt;&gt;&gt; scara_description
+<span class="linenos"> 3</span>Starting &gt;&gt;&gt; scara_bringup
+<span class="linenos"> 4</span>Starting &gt;&gt;&gt; scara_joint_velocity_controller
+<span class="linenos"> 5</span>Starting &gt;&gt;&gt; scara_nodes
+<span class="linenos"> 6</span>Finished &lt;&lt;&lt; scara_joint_velocity_controller [0.09s]                                                                                             
+<span class="linenos"> 7</span>Finished &lt;&lt;&lt; scara_description [0.66s]                                                                  
+<span class="linenos"> 8</span>Starting &gt;&gt;&gt; scara_hardware
+<span class="linenos"> 9</span>Finished &lt;&lt;&lt; scara_hardware [0.08s]                                                                  
+<span class="hll"><span class="linenos">10</span>--- stderr: scara_bringup                                                    
+</span><span class="hll"><span class="linenos">11</span>Errors while running CTest
+</span><span class="hll"><span class="linenos">12</span>Output from these tests are in: /home/pi/info_indus/ros2_ws/build/scara_bringup/Testing/Temporary/LastTest.log
+</span><span class="hll"><span class="linenos">13</span>Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+</span><span class="hll"><span class="linenos">14</span>---
+</span><span class="hll"><span class="linenos">15</span>Finished &lt;&lt;&lt; scara_bringup [1.04s]      [ with test failures ]
+</span><span class="hll"><span class="linenos">16</span>--- stderr: scara_nodes
+</span><span class="hll"><span class="linenos">17</span>Errors while running CTest
+</span><span class="hll"><span class="linenos">18</span>Output from these tests are in: /home/pi/info_indus/ros2_ws/build/scara_nodes/Testing/Temporary/LastTest.log
+</span><span class="hll"><span class="linenos">19</span>Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+</span><span class="hll"><span class="linenos">20</span>---
+</span><span class="hll"><span class="linenos">21</span>Finished &lt;&lt;&lt; scara_nodes [1.06s]        [ with test failures ]
+</span><span class="linenos">22</span>
+<span class="linenos">23</span>Summary: 5 packages finished [1.46s]
+<span class="linenos">24</span>  2 packages had stderr output: scara_bringup scara_nodes
+<span class="linenos">25</span>  2 packages had test failures: scara_bringup scara_nodes
+<span class="linenos">26</span>[1]+  Done                    source install/setup.bash
+</pre></div>
+</div>
+</section>
+</section>
+<section id="lancer-les-tests-pour-un-paquet-specifique">
+<h2>Lancer les tests pour un paquet spécifique<a class="headerlink" href="#lancer-les-tests-pour-un-paquet-specifique" title="Lien vers cette rubrique"></a></h2>
+<p>La commande est:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2_test_only<span class="w"> </span>&lt;nom_du_paquet&gt;
+</pre></div>
+</div>
+<p>Par exemple:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2_test_only<span class="w"> </span>scara_velocity_supervision
+</pre></div>
+</div>
+</section>
+<section id="analyser-les-resultats-des-tests">
+<h2>Analyser les résultats des tests<a class="headerlink" href="#analyser-les-resultats-des-tests" title="Lien vers cette rubrique"></a></h2>
+<p>S’il y a une erreur, la sortie des tests telle qu’indiquée dans la sortie de la commande <code class="docutils literal notranslate"><span class="pre">ros2_test</span></code> ou <code class="docutils literal notranslate"><span class="pre">ros2_test_only</span></code> est bien souvent vide et donc inutile pour comprendre l’erreur.</p>
+<p>Pour faire une analyse des tests, il faut utiliser la commande:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2_view_tests
+</pre></div>
+</div>
+<p>Celle-ci donne des informations uniquement pour les tests qui contiennent des erreurs.
+Par exemple:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>build/scara_bringup/Testing/20241121-1426/Test.xml: 5 tests, 0 errors, 1 failure, 0 skipped
+build/scara_bringup/test_results/scara_bringup/flake8.xunit.xml: 21 tests, 0 errors, 21 failures, 0 skipped
+build/scara_nodes/Testing/20241121-1426/Test.xml: 4 tests, 0 errors, 1 failure, 0 skipped
+build/scara_nodes/test_results/scara_nodes/flake8.xunit.xml: 5 tests, 0 errors, 5 failures, 0 skipped
+
+Summary: 50 tests, 0 errors, 28 failures, 0 skipped
+</pre></div>
+</div>
+<p>En exécutant ces commandes dans un terminal de vscode,
+Il suffit de faire un <code class="docutils literal notranslate"><span class="pre">click</span> <span class="pre">gauche</span></code> avec la souris sur le lien en maintenant appuyée la touche <code class="docutils literal notranslate"><span class="pre">Ctrl</span></code> du clavier pour ouvrir le fichier de log des tests et voir les erreurs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Nous avons défini une fonction <code class="docutils literal notranslate"><span class="pre">ros2_view_tests_all</span></code> qui permet de voir tous les tests, même ceux qui n’ont pas d’erreur.
+Les cas d’usage sont très rares: principalement pour débuguer les CMakeLists.txt impliquant des tests et vérifier quels tests sont executés.</p>
+</div>
+<p>En ajoutant les lignes suivantes dans le fichier de configuration de vscode, vous pouvez ouvrir les fichiers de log des tests avec la coloration syntaxique adaptée:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"files.associations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="nt">"Test.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">     </span><span class="nt">"*.xunit.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">     </span><span class="nt">"*.gtest.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span>
+<span class="w">     </span><span class="p">},</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Si vous avez déjà une variable <code class="docutils literal notranslate"><span class="pre">files.associations</span></code> définie dans votre fichier de configuration, il suffit d’ajouter les lignes ci-dessus dans la définition de cette variable.</p>
+</div>
+<p>D’autres options de configuration de vscode sont disponibles dans le fichier de configuration de vscode de ce cours, qui est très inspiré du projet git: <a class="reference external" href="https://github.com/athackst/vscode_ros2_workspace">vscode_ros2_workspace d’athackst (Allison Thackston)</a></p>
+<p>Votre fichier de configuration de vscode peut ressembler à ceci:</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="settings-json-vscode">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">settings.json</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Humble</label><div class="sd-tab-content docutils">
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Code source 7 </span><span class="caption-text">settings.json</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"editor.formatOnSave"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.detectIndentation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.formatOnPaste"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.wordWrap"</span><span class="p">:</span><span class="w"> </span><span class="s2">"on"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"C_Cpp.clang_format_sortIncludes"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"terminal.integrated.scrollback"</span><span class="p">:</span><span class="w"> </span><span class="mi">100000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"workbench.editor.enablePreview"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"[restructuredtext]"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"editor.tabSize"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"files.associations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Test.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.xunit.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.gtest.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.repos"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yaml"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.world"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xml"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.xacro"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xml"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"editor.tabSize"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.rulers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="mi">100</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"python.analysis.extraPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"/opt/ros/humble/lib/python3.10/site-packages/"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="c1">// Autocomplete from ros python packages</span>
+<span class="w">    </span><span class="nt">"python.autoComplete.extraPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"/opt/ros/humble/lib/python3.10/site-packages/"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="c1">// Environment file lets vscode find python files within workspace</span>
+<span class="w">    </span><span class="nt">"python.envFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}/.env"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// Use the system installed version of autopep8</span>
+<span class="w">    </span><span class="nt">"python.formatting.autopep8Path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/usr/bin/autopep8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"python.formatting.autopep8Args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"--max-line-length=100"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"C_Cpp.default.intelliSenseMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linux-gcc-x86"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"C_Cpp.formatting"</span><span class="p">:</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"uncrustify.configPath.linux"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/opt/ros/humble/lib/python3.10/site-packages/ament_uncrustify/configuration/ament_code_style.cfg"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"[cpp]"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"editor.defaultFormatter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zachflower.uncrustify"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"search.exclude"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"**/node_modules"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/bower_components"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/*.code-search"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/build"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/install"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/log"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"cSpell.words"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"RTPS"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"athackst"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"autopep"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"cmake"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"cppcheck"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"cpplint"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"DCMAKE"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"deque"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"devcontainer"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ints"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"noqa"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"pytest"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rclcpp"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rclpy"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"repos"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rosdep"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rosdistro"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rosidl"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"RTPS"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"uncrustify"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Wextra"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Wpedantic"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"xmllint"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"cSpell.allowCompoundWords"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"cSpell.ignorePaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"**/package-lock.json"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"**/node_modules/**"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"**/vscode-extension/**"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"**/.git/objects/**"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">".vscode"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">".vscode-insiders"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">".devcontainer/devcontainer.json"</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Jazzy</label><div class="sd-tab-content docutils">
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code source 8 </span><span class="caption-text">settings.json</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"editor.formatOnSave"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.detectIndentation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.formatOnPaste"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.wordWrap"</span><span class="p">:</span><span class="w"> </span><span class="s2">"on"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"C_Cpp.clang_format_sortIncludes"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"terminal.integrated.scrollback"</span><span class="p">:</span><span class="w"> </span><span class="mi">100000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"workbench.editor.enablePreview"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"[restructuredtext]"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"editor.tabSize"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"files.associations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Test.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.xunit.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.gtest.xml"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.repos"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yaml"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.world"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xml"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"*.xacro"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xml"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"editor.tabSize"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"editor.rulers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="mi">100</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"python.analysis.extraPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"/opt/ros/jazzy/lib/python3.10/site-packages/"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="c1">// Autocomplete from ros python packages</span>
+<span class="w">    </span><span class="nt">"python.autoComplete.extraPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"/opt/ros/jazzy/lib/python3.10/site-packages/"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="c1">// Environment file lets vscode find python files within workspace</span>
+<span class="w">    </span><span class="nt">"python.envFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}/.env"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// Use the system installed version of autopep8</span>
+<span class="w">    </span><span class="nt">"python.formatting.autopep8Path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/usr/bin/autopep8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"python.formatting.autopep8Args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"--max-line-length=100"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"C_Cpp.default.intelliSenseMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linux-gcc-x86"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"C_Cpp.formatting"</span><span class="p">:</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"uncrustify.configPath.linux"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/opt/ros/jazzy/lib/python3.10/site-packages/ament_uncrustify/configuration/ament_code_style.cfg"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"[cpp]"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"editor.defaultFormatter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zachflower.uncrustify"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"search.exclude"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"**/node_modules"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/bower_components"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/*.code-search"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/build"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/install"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"**/log"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"cSpell.words"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"RTPS"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"athackst"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"autopep"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"cmake"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"cppcheck"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"cpplint"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"DCMAKE"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"deque"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"devcontainer"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ints"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"noqa"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"pytest"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rclcpp"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rclpy"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"repos"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rosdep"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rosdistro"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"rosidl"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"RTPS"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"uncrustify"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Wextra"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Wpedantic"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"xmllint"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"cSpell.allowCompoundWords"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"cSpell.ignorePaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"**/package-lock.json"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"**/node_modules/**"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"**/vscode-extension/**"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"**/.git/objects/**"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">".vscode"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">".vscode-insiders"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">".devcontainer/devcontainer.json"</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</details><p>Dans le rapport de tests ci-dessous:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="hll"><span class="linenos">1</span>build/scara_bringup/Testing/20241121-1426/Test.xml: 5 tests, 0 errors, 1 failure, 0 skipped
+</span><span class="linenos">2</span>build/scara_bringup/test_results/scara_bringup/flake8.xunit.xml: 21 tests, 0 errors, 21 failures, 0 skipped
+<span class="hll"><span class="linenos">3</span>build/scara_nodes/Testing/20241121-1426/Test.xml: 4 tests, 0 errors, 1 failure, 0 skipped
+</span><span class="linenos">4</span>build/scara_nodes/test_results/scara_nodes/flake8.xunit.xml: 5 tests, 0 errors, 5 failures, 0 skipped
+<span class="linenos">5</span>
+<span class="linenos">6</span>Summary: 50 tests, 0 errors, 28 failures, 0 skipped
+</pre></div>
+</div>
+<p>Les lignes surlignées en jaune sont des fichiers qui rassemblent les erreurs pour chaque package.
+Les lignes 2 et 4 explicitent les tests qui ont échoués, dans ce cas, les tests sont des tests <code class="docutils literal notranslate"><span class="pre">flake8</span></code> de type formatage de code python.
+Ces tests sont les moins critiques car ce ne sont pas des erreurs de tests unitaires.
+Ils devront néanmoins être corrigés pour que le code soit conforme aux standards de qualité et puisse être intégré dans une branche officielle du projet.</p>
+<p>Afin de corriger ces tests rapidement, il est possible d’utiliser une fonctionnalité de vscode qui permet d’exécuter les tests directement dans l’éditeur.</p>
+<p>Il faut configurer des tâches dans le fichier <code class="docutils literal notranslate"><span class="pre">.vscode/tasks.json</span></code> du répertoire du package pour exécuter les tests.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">tasks.json</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code source 9 </span><span class="caption-text">tasks.json</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// See https://go.microsoft.com/fwlink/?LinkId=733558</span>
+<span class="w">    </span><span class="c1">// for the documentation about the tasks.json format</span>
+<span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="c1">// Build tasks</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Build workspace (default)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./build.sh"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"isDefault"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$gcc"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debug"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Build workspace (debug)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./build.sh"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"BUILD_TYPE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Debug"</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$gcc"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// Test tasks</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run all unit tests and show results."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./test.sh"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"isDefault"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// Clean</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clean"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run the clean target"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"colcon build --cmake-target clean"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$gcc"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"purge"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Purge workspace by deleting all generated files."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sudo rm -fr build install log; sudo py3clean ."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// Linting and static code analysis tasks</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fix"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reformat files with uncrustify."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament_uncrustify --reformat src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uncrustify"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lint files with uncrustify."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament_uncrustify src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"silent"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"owner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uncrustify"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uncrustify"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"fileLocation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"relative"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"pattern"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="c1">// just the file name message</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">"regexp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^(.*)'(.*)':"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">]</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpplint"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lint files with cpplint."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpplint"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$ament_cpplint"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"silent"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cppcheck"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run static code checker cppcheck."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cppcheck"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$ament_cppcheck"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"silent"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lint_cmake"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run lint on cmake files."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lint_cmake"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$ament_lint_cmake"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"silent"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"flake8"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run flake8 on python files."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"flake8"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$ament_flake8"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"silent"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pep257"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run pep257 on python files."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pep257"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$ament_pep257"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"silent"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xmllint"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run xmllint on xml files."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ament"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xmllint"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$ament_xmllint"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"silent"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lint all"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run all linters."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"dependsOn"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"cppcheck"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"cpplint"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"flake8"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"lint_cmake"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"pep257"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"xmllint"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"uncrustify"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// Workspace editing tasks</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new ament_cmake package"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Create a new ROS cpp package from a template."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ros2 pkg create --destination-directory src --build-type ament_cmake ${input:package}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new ament_python package"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Create a new ROS python package from a template."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ros2 pkg create --destination-directory src --build-type ament_python ${input:package}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"import from workspace file"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Use vcs to import modules specified by a workspace/rosinstall file."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vcs import &lt; src/ros2.repos src"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"update workspace file"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Use vcs to update repositories in src to workspace file."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vcs export src &gt; src/ros2.repos"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"install dependencies"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Install all dependencies specified in the workspaces package.xml files."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sudo apt-get update &amp;&amp; rosdep update &amp;&amp; rosdep install --from-paths src --ignore-src -y"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"setup"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Set up the workspace"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./setup.sh"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"add submodules from .repos"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Create a git submodule for all repositories in your .repos file"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python3 .devcontainer/repos_to_submodules.py"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"package"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"promptString"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Package name"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</details><p>Ce fichier est intégralement repris du projet git: <a class="reference external" href="https://github.com/athackst/vscode_ros2_workspace">vscode_ros2_workspace d’athackst (Allison Thackston)</a></p>
+<p>Un <code class="docutils literal notranslate"><span class="pre">linter</span></code> est un outil qui analyse le code source pour détecter des erreurs de style, de formatage ou de bonnes pratiques. <br>
+C’est très utile pour maintenir un code propre et cohérent, surtout dans des projets collaboratifs. <br>
+Ainsi pour un même texte de code, tous les développeurs produiront le même code finale, la même ligne de code sera formatée de la même manière et donc il n’y aura pas de différences inutiles dans les commits. <br>
+Plus d’information sur ces outils sont fournies dans le chapitre <a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html#collaborate-with-coders"><span class="std std-ref">Les outils nécessaires pour collaborer entre codeurs</span></a>.</p>
+<p>Pour exécuter une tache de linter, il suffit de taper <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+P</span></code> puis de taper <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">Task</span></code> et de sélectionner la tâche voulue.</p>
+<p>Dans notre cas, il faut sélectionner la tâche <code class="docutils literal notranslate"><span class="pre">flake8</span></code> pour exécuter les tests de formatage de code python.</p>
+<p>De manière plus générale, pour les problèmes de linter, il est possible d’exécuter la tâche <code class="docutils literal notranslate"><span class="pre">lint</span> <span class="pre">all</span></code> qui exécute tous les tests de linter.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p03s00_index.html" class="btn btn-neutral float-left" title="Tester le code" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p03s02_write_tests_with_gtest.html" class="btn btn-neutral float-right" title="Écrire des tests C++ avec Google Test" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
