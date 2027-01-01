@@ -1,0 +1,44 @@
+# Paramètres du nœud motor_node.
+#
+# ATTENTION : les valeurs ci-dessous sont des valeurs d'attente prudentes, à
+# remplacer par celles de la maquette AVANT de passer use_fake à false
+# (procédure dans la documentation : calibration sur une pose de référence).
+five_bars_motor_node:
+  ros__parameters:
+    use_fake: true
+
+    # Liaison avec les moteurs
+    port: /dev/ttyUSB0
+    baudrate: 1000000
+
+    # Deux articulations, dans l'ordre du message [q1, q4] publié par le nœud de
+    # dessin : q1 = moteur gauche (A1), q4 = moteur droit (A5).
+    # Mêmes noms que la simulation (sim_node) : joint_q1 et joint_q4.
+    joint_names: ["joint_q1", "joint_q4"]
+    ids: [1, 2]           # ID Dynamixel du moteur gauche, puis du moteur droit
+
+    # Position du moteur (ticks) qui correspond à q = 0. Peut sortir de 0..1023 :
+    # elle se calcule à partir d'une pose de référence connue (voir la doc).
+    offsets_ticks: [188, 307]
+    # +1, ou -1 si le moteur est monté en sens inverse.
+    directions: [1, 1]
+
+    # Limites d'angle en radians : reprendre celles de
+    # five_bars_description/config/geometry.yaml (clé "limits"), avec une marge
+    # avant les butées mécaniques. Valeurs d'attente à remplacer.
+    q_min: [0.5236, 0.1745]
+    q_max: [2.7925, 1.9199]
+
+    # Vitesse du servo, de 1 à 1023 (environ 0,111 tr/min par unité).
+    # Trop faible : le moteur est en retard sur le tracé. Trop forte : le saut vers
+    # le premier point est brutal. À régler à vide, en augmentant peu à peu.
+    moving_speed: 100
+
+    publish_rate: 50.0
+    command_timeout: 1.0
+    disable_torque_on_exit: true
+
+    command_topic: /five_bars/joint_commands
+    # Angles mesurés, lus par state_updater (lancé avec input_topic = ce topic).
+    # Ne pas mettre /joint_states : c'est state_updater qui le publie.
+    state_topic: /five_bars/actuated_joint_states
