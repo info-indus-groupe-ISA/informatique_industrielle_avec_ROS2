@@ -15,7 +15,7 @@ documentation constructeur), puis l'alimentation et le câblage. Les angles des
 articulations et leur conversion en commandes moteur sont traités dans la page
 :doc:`p50s03_urdf` et dans la page consacrée au pilotage des moteurs.
 
-.. figure:: resources/img/rpi.png
+.. figure:: resources/img/real_system_photo.png
    :width: 90%
    :alt: Photo générale de la maquette
 
