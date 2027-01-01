@@ -1,9 +1,15 @@
 Modèle géométrique
 ==================
 
+.. figure:: schema.png
+   :width: 70%
+   :align: center
+   :alt: Schéma cinématique du pantographe
+
+   Schéma cinématique du système 5 barres : :math:`A_1` et :math:`A_5` sont actifs,
+   les autres articulations sont passives.
+
 Notations : :math:`A_1=(0,0)`, :math:`A_5=(l_0,0)`, angles mesurés depuis :math:`\vec{x}_0`.
-Les articulations :math:`A_1` et :math:`A_5` sont actives (:math:`q_1`, :math:`q_4`),
-les autres sont passives (:math:`q_2`, :math:`q_3`).
 
 Fermeture de boucle
 -------------------
@@ -22,7 +28,7 @@ Connaissant :math:`(q_1,q_4)` :
 
 .. math::
 
-   A_2 = (l_1\cos q_1, \sin q_1),\qquad
+   A_2 = (l_1\cos q_1, l_1\sin q_1),\qquad
    A_4 = (l_0 + l_4\cos q_4, l_4\sin q_4)
 
 :math:`A_3` est à l'intersection des cercles de centres :math:`A_2`, :math:`A_4`
@@ -36,20 +42,43 @@ et de rayons :math:`l_2`, :math:`l_3`. Avec :math:`d=\|A_4-A_2\|`,
 
 La solution existe si :math:`|l_2-l_3|\le d\le l_2+l_3`.
 
+Position du stylo
+-----------------
+
+Le stylo n'est pas en :math:`A_3` : il est porté par la barre :math:`l_2`, décalé de
+:math:`(p_x, p_y)=(-0{,}016\ \text{m},\ 0{,}021\ \text{m})` dans le repère de cette barre
+(x le long de :math:`A_2\to A_3`, y à gauche). Avec :math:`\vec u=(A_3-A_2)/l_2` :
+
+.. math::
+
+   P = A_3 + p_x\,\vec u + p_y\,\vec u^{\perp}
+
+Choix de la configuration
+-------------------------
+
+Chaque intersection de cercles a deux solutions. Le code retient celle du schéma
+(coudes vers l'extérieur) : côté ``+1`` pour :math:`A_3` (MGD) et :math:`A_2` (MGI),
+côté ``-1`` pour :math:`A_4`.
+
 Modèle géométrique inverse (MGI)
 --------------------------------
 
-Connaissant :math:`A_3=(x,y)`, avec :math:`r_1=\|A_3-A_1\|` et :math:`r_4=\|A_3-A_5\|` :
+On connaît la position du stylo :math:`P=(x,y)`. Le stylo est solidaire de la barre
+:math:`l_2` : dans le repère de cette barre (origine :math:`A_2`, axe x vers :math:`A_3`),
+il est en :math:`(l_2+p_x,\ p_y)`. Sa distance à :math:`A_2` est donc constante :
 
 .. math::
 
-   q_1 = \operatorname{atan2}(y,x) + \arccos\frac{l_1^2+r_1^2-l_2^2}{2\,l_1\,r_1}
+   r=\sqrt{(l_2+p_x)^2+p_y^2},\qquad \varphi=\operatorname{atan2}(p_y,\ l_2+p_x)
 
-.. math::
+1. :math:`A_2` est l'intersection du cercle :math:`(A_1, l_1)` et du cercle :math:`(P, r)`.
+2. L'angle de la barre est :math:`q_2=\operatorname{atan2}(y-y_{A_2},\ x-x_{A_2})-\varphi`.
+3. :math:`A_3 = A_2 + l_2\,(\cos q_2,\ \sin q_2)`.
+4. :math:`A_4` est l'intersection du cercle :math:`(A_5, l_4)` et du cercle :math:`(A_3, l_3)`.
+5. :math:`q_1=\operatorname{atan2}(y_{A_2}, x_{A_2})` et
+   :math:`q_4=\operatorname{atan2}(y_{A_4}, x_{A_4}-l_0)`.
 
-   q_4 = \operatorname{atan2}(y,x-l_0) - \arccos\frac{l_4^2+r_4^2-l_3^2}{2\,l_4\,r_4}
-
-Les signes :math:`+` et :math:`-` correspondent à la configuration du schéma.
+Si l'une des deux intersections n'existe pas, le point n'est pas atteignable.
 
 Implémentation
 --------------
@@ -65,7 +94,7 @@ ajoute l'offset lié à la position du stylo en se fondant sur la CAO fournie. O
 obtient ainsi les coordonnées modélisées du stylo en fonction de q1 et q4.
 ---
 De la même manière, pour la fonction inverse_kinematics, on part des coordonnées 
-finales et on remonte par intersection des cercles de centres A1 et A3 d'un côté, 
+finales et on remonte par intersection des cercles de centres A1 et stylo d'un côté, 
 A3 et A4 de l'autre. Les données q1 et q4 sont alors obtenues en utilisant atan2.
 
 

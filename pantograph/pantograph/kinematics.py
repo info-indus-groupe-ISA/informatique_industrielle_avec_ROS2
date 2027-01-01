@@ -8,9 +8,10 @@ import numpy as np
 
 L0, L1, L2, L3, L4 = 137.98, 80.0, 157.0, 147.0, 79.0
 
-# Position du crayon dans le repère de link2 : origine en A3, axe x dans la direction A2 -> A3.
-# À MESURER sur la maquette (ou sur link2.stp).
-PEN = (0.0, 0.0)
+# Position de la pointe du crayon dans le repère de link2 : origine en A3, axe x dans la
+# direction A2 -> A3, axe y à gauche. Valeur de la CAO (pen_dx, pen_dy de geometry.yaml),
+# à vérifier sur la maquette. Avec (0, 0), on piloterait l'axe A3 et non la pointe du crayon.
+PEN = (-16.0, 21.0)
 
 A1 = np.array([0.0, 0.0])
 A5 = np.array([L0, 0.0])
@@ -62,4 +63,9 @@ def mgi(x, y, pen=PEN):
     q2 = _angle(P - A2) - _angle(pen_from_A2)
     A3 = A2 + L2 * _u(q2)
     A4 = _intersection(A5, L4, A3, L3, -1)
-    return _angle(A2 - A1), _angle(A4 - A5)
+    q1, q4 = _angle(A2 - A1), _angle(A4 - A5)
+    # Ces angles peuvent correspondre à l'autre mode d'assemblage (A3 de l'autre côté de A2-A4) :
+    # le mécanisme, monté coudes vers l'extérieur, mettrait alors le crayon ailleurs.
+    if not np.allclose(mgd(q1, q4, pen), P, atol=1e-6):
+        raise ValueError("Position atteignable seulement dans l'autre mode d'assemblage")
+    return q1, q4

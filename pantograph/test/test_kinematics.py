@@ -27,3 +27,10 @@ def test_mgi_inverse_le_mgd(q1, q4, pen):
 def test_position_inatteignable():
     with pytest.raises(ValueError):
         mgi(1000, 1000)
+
+
+def test_point_entre_les_moteurs_refuse():
+    """Entre les moteurs, le MGI trouverait des angles... qui, coudes vers l'extérieur,
+    mettraient le crayon ailleurs (vers (52, 129) mm) : il doit refuser."""
+    with pytest.raises(ValueError, match="autre mode"):
+        mgi(70.0, 0.0)

@@ -26,6 +26,7 @@
   <material name="left"><color rgba="0.2 0.6 0.25 1"/></material>
   <material name="right"><color rgba="0.2 0.35 0.75 1"/></material>
   <material name="pen"><color rgba="0.8 0.1 0.1 1"/></material>
+  <material name="stopper"><color rgba="0.85 0.45 0.1 1"/></material>
 
   <xacro:macro name="arm_link" params="name length mass material">
     <link name="${name}">
@@ -41,13 +42,39 @@
     </link>
   </xacro:macro>
 
-  <!-- Bâti : repère R0 du schéma (origine A1, x0 vers A5, z0 vers le haut) -->
+  <!-- Butée fixée au bâti : un lien à part, relié à base par une liaison fixe, avec son repère
+       au centre de la butée (position et dimensions : section stoppers de geometry.yaml).
+       Maillage pour l'affichage (exprimé dans R0, d'où le décalage -pos), boîte pour la collision.
+       Un lien à part plutôt qu'un second visuel de base : RViz affiche tous les visuels
+       d'un même lien avec la couleur du premier, la butée serait donc grise comme le bâti. -->
+  <xacro:macro name="stopper" params="name">
+    <xacro:property name="p" value="${cfg['stoppers'][name]['pos']}"/>
+    <xacro:property name="s" value="${cfg['stoppers'][name]['size']}"/>
+    <link name="${name}">
+      <visual>
+        <origin xyz="${-p[0]} ${-p[1]} ${-p[2]}"/>
+        <geometry><mesh filename="${mesh_dir}/${name}.stl"/></geometry>
+        <material name="stopper"/>
+      </visual>
+      <collision>
+        <geometry><box size="${s[0]} ${s[1]} ${s[2]}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${name}_fixed" type="fixed">
+      <parent link="base"/><child link="${name}"/>
+      <origin xyz="${p[0]} ${p[1]} ${p[2]}"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Bâti : repère R0 du schéma (origine A1, x0 vers A5, z0 vers le haut), avec ses deux butées -->
   <link name="base">
     <visual>
       <geometry><mesh filename="${mesh_dir}/base.stl"/></geometry>
       <material name="frame"/>
     </visual>
   </link>
+  <xacro:stopper name="stopper_01"/>
+  <xacro:stopper name="stopper_02"/>
 
   <xacro:arm_link name="link1" length="${g['l1']}" mass="0.030" material="left"/>
   <xacro:arm_link name="link2" length="${g['l2']}" mass="0.040" material="left"/>

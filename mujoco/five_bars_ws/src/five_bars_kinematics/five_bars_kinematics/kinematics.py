@@ -70,6 +70,7 @@ def forward_kinematics(q1: float, q4: float, geometry: Geometry) -> Optional[Tup
     ux = (A3[0] - A2[0]) / g.l2
     uy = (A3[1] - A2[1]) / g.l2
     # stylo = A3 + pen_dx le long de u + pen_dy à gauche de u
+    # En ne récupérant que A3[0] et A3[1], on peut casser le code pour montrer le bon fonctionnement des tests
     x = A3[0] + g.pen_dx * ux - g.pen_dy * uy
     y = A3[1] + g.pen_dx * uy + g.pen_dy * ux
     return (x, y)
