@@ -1,3 +1,7 @@
+mujoco/five_bars_ws/build/
+mujoco/five_bars_ws/install/
+mujoco/five_bars_ws/log/
 doc/sphinx/.venv/
 doc/sphinx/build/
 __pycache__/
+.venv/
