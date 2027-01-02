@@ -1,0 +1,53 @@
+name: Tests
+
+# Quand le workflow se lance : à chaque Pull Request vers rolling,
+# à chaque push sur rolling, et à la demande depuis l'onglet Actions.
+on:
+  pull_request:
+    branches: [ rolling ]
+  push:
+    branches: [ rolling ]
+  workflow_dispatch:
+
+jobs:
+  # Tâche 1 : tests unitaires du pilote des moteurs (sans ROS2 ni matériel)
+  tests_pilote_moteurs:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Installer pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Lancer les tests
+        working-directory: mujoco/five_bars_ws/src/five_bars_driver
+        run: python -m pytest -v
+
+  # Tâche 2 : la documentation doit se construire sans erreur
+  construction_documentation:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Graphviz
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq graphviz
+
+      - name: Installer Sphinx et les extensions
+        working-directory: doc/sphinx
+        run: |
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install -r requirements.txt
+
+      - name: Construire la documentation
+        working-directory: doc/sphinx
+        run: |
+          source .venv/bin/activate
+          make html
