@@ -1,0 +1,381 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilotage des moteurs avec ROS2 &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Ubuntu &amp; RPi &amp; ROS2" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html" />
+    <link rel="prev" title="Génération de la description URDF du système 5 barres" href="p50s03_urdf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c02_first_ros2_project_pimped/p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p50s01_material_description.html">Description du matériel de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s02_mechanical_description.html">Description mécanique de la plateforme système 5 barres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p50s03_urdf.html">Génération de la description URDF du système 5 barres</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Pilotage des moteurs avec ROS2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#role-dans-la-chaine">Rôle dans la chaîne</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-ros2">Interfaces ROS2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#conversion-angle-et-position-moteur">Conversion angle et position moteur</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#protections">Protections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calibration-de-l-offset">Calibration de l’offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parametres">Paramètres</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lancement">Lancement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests">Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p50s00_index.html#description-du-projet">Description du projet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projet Stephane Hakim Ilkan</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Documentation_ajoutee/doc_index.html">Projet Stéphane Hakim Ilkan</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+      <li class="breadcrumb-item active">Pilotage des moteurs avec ROS2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s06_motor_driver.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pilotage-des-moteurs-avec-ros2">
+<h1>Pilotage des moteurs avec ROS2<a class="headerlink" href="#pilotage-des-moteurs-avec-ros2" title="Lien vers cette rubrique"></a></h1>
+<p>Cette page décrit le nœud <code class="docutils literal notranslate"><span class="pre">motor_node</span></code> du paquet <code class="docutils literal notranslate"><span class="pre">five_bars_driver</span></code>. Il fait
+le lien entre le logiciel de dessin et les deux servomoteurs de la maquette :
+il écoute les angles voulus, les transmet aux moteurs en appliquant les
+protections nécessaires, puis publie les angles réellement mesurés. Il joue pour
+le vrai robot le rôle que <code class="docutils literal notranslate"><span class="pre">sim_node</span></code> joue dans la simulation : les topics de
+consigne et de mesure sont les mêmes.</p>
+<section id="role-dans-la-chaine">
+<h2>Rôle dans la chaîne<a class="headerlink" href="#role-dans-la-chaine" title="Lien vers cette rubrique"></a></h2>
+<figure class="align-center" id="id1">
+digraph chaine {
+    rankdir=LR;
+    bgcolor=&quot;transparent&quot;;
+    node [shape=box, style=&quot;rounded,filled&quot;, fontname=&quot;Helvetica&quot;, fontsize=11];
+    edge [fontname=&quot;Helvetica&quot;, fontsize=10];
+
+    dessin [label=&quot;five_bars_drawing\n(points + MGI)&quot;, fillcolor=&quot;#cfe8ff&quot;];
+    moteur [label=&quot;motor_node\n(Raspberry Pi)&quot;, fillcolor=&quot;#ffe9b3&quot;];
+    servos [label=&quot;2 x AX-12A&quot;, fillcolor=&quot;#d5f0d0&quot;];
+    etat   [label=&quot;state_updater\n(état complet + stylo)&quot;, fillcolor=&quot;#cfe8ff&quot;];
+    rviz   [label=&quot;RViz&quot;, fillcolor=&quot;#cfe8ff&quot;];
+
+    dessin -&gt; moteur [label=&quot;/five_bars/joint_commands\nangles voulus (rad)&quot;];
+    moteur -&gt; servos [label=&quot;positions cibles&quot;];
+    servos -&gt; moteur [label=&quot;positions mesurées&quot;];
+    moteur -&gt; etat   [label=&quot;/five_bars/actuated_joint_states\nq1, q4 mesurés (rad)&quot;];
+    etat   -&gt; rviz   [label=&quot;/joint_states\n+ position du stylo&quot;];
+}<figcaption>
+<p><span class="caption-number">Fig. 19 </span><span class="caption-text">Place du nœud de pilotage dans la chaîne de dessin</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>La comparaison entre les angles voulus et les angles mesurés permet de voir, dans
+RViz, l’écart entre le tracé demandé et le tracé réellement exécuté.</p>
+</section>
+<section id="interfaces-ros2">
+<h2>Interfaces ROS2<a class="headerlink" href="#interfaces-ros2" title="Lien vers cette rubrique"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>Sens</p></th>
+<th class="head"><p>Contenu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/five_bars/joint_commands</span></code></p></td>
+<td><p>entrée</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std_msgs/Float64MultiArray</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">=</span> <span class="pre">[q1,</span> <span class="pre">q4]</span></code> : angles voulus en
+radians, publiés par le nœud <code class="docutils literal notranslate"><span class="pre">draw</span></code> de <code class="docutils literal notranslate"><span class="pre">five_bars_drawing</span></code> (un point
+toutes les 0,05 s par défaut).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/five_bars/actuated_joint_states</span></code></p></td>
+<td><p>sortie</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/JointState</span></code> : angles mesurés <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> et <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code>
+en radians, publiés à 50 Hz par défaut. C’est l’entrée de <code class="docutils literal notranslate"><span class="pre">state_updater</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les angles <code class="docutils literal notranslate"><span class="pre">q1</span></code> et <code class="docutils literal notranslate"><span class="pre">q4</span></code> sont <strong>absolus</strong> : ils sont mesurés par rapport à
+l’axe x du repère R0 du cours (A1 à l’origine), comme dans <code class="docutils literal notranslate"><span class="pre">five_bars_kinematics</span></code>.
+<code class="docutils literal notranslate"><span class="pre">q1</span></code> commande le moteur gauche et <code class="docutils literal notranslate"><span class="pre">q4</span></code> le moteur droit. Le message n’a pas de
+noms : l’ordre des articulations dans <code class="docutils literal notranslate"><span class="pre">motors.yaml</span></code> doit donc être
+<code class="docutils literal notranslate"><span class="pre">[joint_q1,</span> <span class="pre">joint_q4]</span></code>.</p>
+<p>Le nœud ne publie pas sur <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> : c’est <code class="docutils literal notranslate"><span class="pre">state_updater</span></code> qui le fait,
+après avoir reconstruit l’état complet du mécanisme (avec les pivots passifs) à
+partir des deux angles moteurs. Il doit donc être lancé avec <code class="docutils literal notranslate"><span class="pre">input_topic</span></code> égal
+au topic de mesure :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>five_bars_mujoco<span class="w"> </span>state_updater<span class="w"> </span>--ros-args<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span>input_topic:<span class="o">=</span>/five_bars/actuated_joint_states
+</pre></div>
+</div>
+</section>
+<section id="conversion-angle-et-position-moteur">
+<h2>Conversion angle et position moteur<a class="headerlink" href="#conversion-angle-et-position-moteur" title="Lien vers cette rubrique"></a></h2>
+<p>Le servo AX-12A se positionne par un entier de 0 à 1023 sur une plage de 300°.
+Le zéro du moteur ne coïncide pas avec l’axe x du mécanisme : la conversion
+utilise donc un <strong>offset de calibration</strong> et un <strong>sens de rotation</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ticks = offset + direction * q / résolution
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">offset_ticks</span></code> : position du moteur quand l’angle du mécanisme vaut 0. Cette
+valeur peut sortir de 0..1023, car l’angle 0 n’est pas forcément atteignable
+par le mécanisme : on la calcule à partir d’une pose de référence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">direction</span></code> : +1, ou -1 si le moteur est monté en sens inverse.</p></li>
+</ul>
+</section>
+<section id="protections">
+<h2>Protections<a class="headerlink" href="#protections" title="Lien vers cette rubrique"></a></h2>
+<p>Le mécanisme peut être abîmé par une consigne trop large. Trois protections se
+cumulent :</p>
+<ol class="arabic simple">
+<li><p><strong>Limites logicielles</strong> : chaque angle est borné à <code class="docutils literal notranslate"><span class="pre">[q_min,</span> <span class="pre">q_max]</span></code> avant
+d’être converti, et un avertissement est écrit dans le journal. Ces valeurs
+reprennent celles de <code class="docutils literal notranslate"><span class="pre">five_bars_description/config/geometry.yaml</span></code>. Le nœud de
+dessin refuse déjà un dessin qui sort de ces limites ; celles du pilote sont
+une seconde barrière.</p></li>
+<li><p><strong>Limites matérielles</strong> : les mêmes limites sont écrites dans les registres
+<em>CW/CCW Angle Limit</em> de chaque servo. Même si le logiciel avait un défaut, le
+moteur refuserait de dépasser la butée.</p></li>
+<li><p><strong>Consignes invalides refusées</strong> : un angle non fini (<code class="docutils literal notranslate"><span class="pre">NaN</span></code>), un nombre
+d’angles incorrect ou des noms d’articulations inconnus sont rejetés au lieu
+d’être devinés.</p></li>
+</ol>
+<p>Au démarrage, le nœud relit la position actuelle des moteurs et la prend comme
+cible <em>avant</em> d’activer le couple : le mécanisme ne saute pas vers une ancienne
+consigne mémorisée par le servo.</p>
+<div class="admonition warning">
+<p class="admonition-title">Avertissement</p>
+<p>Au premier essai sur le matériel, travailler à vide (sans stylo), à vitesse
+réduite, avec une main près de l’alimentation.</p>
+</div>
+</section>
+<section id="calibration-de-l-offset">
+<h2>Calibration de l’offset<a class="headerlink" href="#calibration-de-l-offset" title="Lien vers cette rubrique"></a></h2>
+<p>L’angle q = 0 (bras alignés sur l’axe x) n’est en général pas atteignable par le
+mécanisme. On calibre donc sur une <strong>pose de référence connue</strong>.</p>
+<ol class="arabic">
+<li><p>Choisir un point de la zone de dessin, par exemple le premier point d’une
+forme, et le marquer sur la maquette.</p></li>
+<li><p>Calculer les angles <code class="docutils literal notranslate"><span class="pre">(q1,</span> <span class="pre">q4)</span></code> de ce point avec le modèle inverse
+(<code class="docutils literal notranslate"><span class="pre">inverse_kinematics</span></code> de <code class="docutils literal notranslate"><span class="pre">five_bars_kinematics</span></code>) et la géométrie de
+<code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>.</p></li>
+<li><p>Moteurs sans couple, placer le stylo sur ce point à la main.</p></li>
+<li><p>Lire la position présente de chaque moteur (Dynamixel Wizard 2.0), soit
+<code class="docutils literal notranslate"><span class="pre">ticks_ref</span></code>.</p></li>
+<li><p>Calculer l’offset de chaque moteur :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from five_bars_driver.conversion import offset_from_reference as o; print(o(&lt;ticks_ref&gt;, &lt;q_ref&gt;, &lt;direction&gt;))"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Reporter les valeurs dans <code class="docutils literal notranslate"><span class="pre">offsets_ticks</span></code> de <code class="docutils literal notranslate"><span class="pre">motors.yaml</span></code>.</p></li>
+<li><p>Vérifier le sens : en commandant un petit déplacement de <code class="docutils literal notranslate"><span class="pre">q1</span></code> (par exemple
++0,1 rad), le bras gauche doit tourner dans le sens de l’angle croissant.
+Sinon, passer <code class="docutils literal notranslate"><span class="pre">direction</span></code> à -1 pour ce moteur et recalculer l’offset.</p></li>
+<li><p>Mesurer les butées mécaniques à la main et vérifier que <code class="docutils literal notranslate"><span class="pre">q_min</span></code> et <code class="docutils literal notranslate"><span class="pre">q_max</span></code>
+gardent une marge avant elles.</p></li>
+</ol>
+</section>
+<section id="parametres">
+<h2>Paramètres<a class="headerlink" href="#parametres" title="Lien vers cette rubrique"></a></h2>
+<p>Les paramètres se règlent dans <code class="docutils literal notranslate"><span class="pre">config/motors.yaml</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Paramètre</p></th>
+<th class="head"><p>Rôle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_fake</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> : simulation sans moteur, <code class="docutils literal notranslate"><span class="pre">false</span></code> : matériel réel</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">baudrate</span></code></p></td>
+<td><p>liaison avec l’interface USB des moteurs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joint_names</span></code>, <code class="docutils literal notranslate"><span class="pre">ids</span></code></p></td>
+<td><p>nom (identique à l’URDF) et identifiant de chaque moteur</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offsets_ticks</span></code>, <code class="docutils literal notranslate"><span class="pre">directions</span></code></p></td>
+<td><p>calibration de chaque articulation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q_min</span></code>, <code class="docutils literal notranslate"><span class="pre">q_max</span></code></p></td>
+<td><p>limites d’angle en radians</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">moving_speed</span></code></p></td>
+<td><p>vitesse du servo (1 à 1023, 0 = vitesse maximale, à éviter)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lancement">
+<h2>Lancement<a class="headerlink" href="#lancement" title="Lien vers cette rubrique"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># simulation, sans moteur (mode par défaut)</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_driver<span class="w"> </span>driver.launch.py
+
+<span class="c1"># moteurs réels</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_driver<span class="w"> </span>driver.launch.py<span class="w"> </span>use_fake:<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="tests">
+<h2>Tests<a class="headerlink" href="#tests" title="Lien vers cette rubrique"></a></h2>
+<p>La logique de conversion et de sécurité est isolée de ROS : elle se teste sur
+n’importe quelle machine, sans matériel.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>five_bars_driver
+python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-v
+</pre></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Ce qu’il garantit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Aller-retour angle, position, angle</p></td>
+<td><p>la conversion ne déforme pas les angles (à un pas moteur près)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sens de rotation inversé</p></td>
+<td><p>un moteur monté à l’envers est bien pris en compte</p></td>
+</tr>
+<tr class="row-even"><td><p>Consigne hors limites</p></td>
+<td><p>l’angle est bien coupé, et la cible ne sort jamais des limites</p></td>
+</tr>
+<tr class="row-odd"><td><p>Angle <code class="docutils literal notranslate"><span class="pre">NaN</span></code> ou hors plage</p></td>
+<td><p>la consigne est refusée, jamais envoyée au moteur</p></td>
+</tr>
+<tr class="row-even"><td><p>Taille de la consigne</p></td>
+<td><p>un message qui n’a pas exactement <code class="docutils literal notranslate"><span class="pre">[q1,</span> <span class="pre">q4]</span></code> est refusé</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calibration sur pose de référence</p></td>
+<td><p>le moteur lu dans la pose connue est bien reconverti en l’angle attendu,
+même quand l’offset sort de 0..1023</p></td>
+</tr>
+<tr class="row-even"><td><p>Pilote simulé</p></td>
+<td><p>un moteur sans couple ne bouge pas, la butée matérielle bloque la cible</p></td>
+</tr>
+</tbody>
+</table>
+<p>Un test est pertinent s’il échoue quand le code est cassé : en supprimant le
+bornage des consignes, deux de ces tests échouent.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p50s03_urdf.html" class="btn btn-neutral float-left" title="Génération de la description URDF du système 5 barres" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html" class="btn btn-neutral float-right" title="Ubuntu &amp; RPi &amp; ROS2" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GOURJON Stéphane, CHATIBI Hakim, CAKIR Ilkan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
